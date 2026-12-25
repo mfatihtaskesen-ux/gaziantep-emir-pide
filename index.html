@@ -1161,5 +1161,102 @@ window.addEventListener('load', function() {
     });
 });
 </script>
-</body>
-</html>
+<script>
+(function() {
+    function duzelt() {
+        document.querySelectorAll('nav div, .navbar div').forEach(function(el) {
+            if (el.textContent.indexOf('Esenler:') !== -1 || el.textContent.indexOf('--:--:--') !== -1) {
+                el.remove();
+            }
+        });
+
+        var marka = document.querySelector('.navbar-brand, nav a');
+        if (marka) {
+            marka.innerHTML = '<h1 class="text-primary m-0 fw-bold" style="font-size: clamp(22px, 3vw, 30px); white-space: nowrap;"><i class="fa fa-utensils me-2"></i>Gaziantep Emir Pide</h1>';
+        }
+
+        var menu = document.querySelector('.navbar-nav, nav ul');
+        if (menu && !document.getElementById('emir-bilgi')) {
+            var kutu = document.createElement('div');
+            kutu.id = 'emir-bilgi';
+            kutu.style.cssText = 'display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px; padding:6px 12px; border-radius:6px; margin:6px auto; background:#1e293b; border:1px solid #FEA116; font-size:12px; color:#fff;';
+            kutu.innerHTML = 
+                '<span style="color:#FEA116; font-weight:bold;">🕒 <span id="e-saat">--:--:--</span></span>' +
+                '<span>|</span>' +
+                '<span>🌤️ Esenler: <strong id="e-hava" style="color:#38bdf8;">--°C</strong></span>' +
+                '<span>|</span>' +
+                '<span><strong style="color:#FEA116;">$:</strong> <span id="e-usd">--</span></span>' +
+                '<span><strong style="color:#FEA116;">€:</strong> <span id="e-eur">--</span></span>' +
+                '<span><strong style="color:#ffd700;">Altın:</strong> <span id="e-altin">--</span></span>';
+            menu.parentNode.insertBefore(kutu, menu);
+        }
+
+        setInterval(function() {
+            var s = document.getElementById('e-saat');
+            if (s) s.textContent = new Date().toLocaleTimeString('tr-TR');
+        }, 1000);
+
+        fetch(atob('aHR0cHM6Ly9hcGkub3Blbi1tZXRlby5jb20vdjEvZm9yZWNhc3Q/bGF0aXR1ZGU9NDEuMDQzJmxvbmdpdHVkZT0yOC44NzYmY3VycmVudF93ZWF0aGVyPXRydWU='))
+            .then(function(r) { return r.json(); })
+            .then(function(d) {
+                var h = document.getElementById('e-hava');
+                if (h && d && d.current_weather) h.textContent = Math.round(d.current_weather.temperature) + '°C';
+            });
+
+        fetch(atob('aHR0cHM6Ly9vcGVuLmVyLWFwaS5jb20vdjYvbGF0ZXN0L1VTRA=='))
+            .then(function(r) { return r.json(); })
+            .then(function(d) {
+                if (d && d.rates && d.rates.TRY) {
+                    var usd = d.rates.TRY;
+                    var eur = usd / d.rates.EUR;
+                    var u = document.getElementById('e-usd');
+                    var e = document.getElementById('e-eur');
+                    if (u) u.textContent = usd.toFixed(2) + '₺';
+                    if (e) e.textContent = eur.toFixed(2) + '₺';
+
+                    fetch(atob('aHR0cHM6Ly9hcGkuZ29sZC1hcGkuY29tL3ByaWNlL1hBVQ=='))
+                        .then(function(rg) { return rg.json(); })
+                        .then(function(dg) {
+                            var a = document.getElementById('e-altin');
+                            if (a && dg && dg.price) a.textContent = Math.round((dg.price / 31.1035) * usd) + '₺';
+                        });
+                }
+            });
+
+        document.body.innerHTML = document.body.innerHTML.replace('style="width:80px"&gt;', '').replace('style="width:80px">', '');
+        document.querySelectorAll('.tab-content img').forEach(function(img) {
+            if (!img.getAttribute('src') || img.getAttribute('src') === '') {
+                img.src = 'img/menu-1.jpg';
+            }
+            img.style.cssText = 'width:80px !important; height:80px !important; min-width:80px !important; object-fit:cover !important; border-radius:8px !important;';
+        });
+
+        var wpLink = atob('aHR0cHM6Ly93YS5tZS9tZXNzYWdlL1BBQUdDRFJCTFRKRlAx');
+        var qrResim = atob('aHR0cHM6Ly9zdGF0aWMuc2VwZXR0YWtpcC5jb20vV0FBc3NldC9Ob25lLzk5NDQzYTZkLTg0MjgtNDJhNS1iZjc5LTJjODU4YmFhNTE3Mi5wbmc=');
+
+        document.querySelectorAll('a').forEach(function(a) {
+            var h = a.getAttribute('href') || '';
+            if (h.indexOf('wa.me') !== -1 || h.indexOf('sepettakip') !== -1) {
+                a.href = wpLink;
+                a.target = '_blank';
+            }
+        });
+
+        document.querySelectorAll('img').forEach(function(img) {
+            var s = img.getAttribute('src') || '';
+            var a = img.getAttribute('alt') || '';
+            if (s.indexOf('sepettakip') !== -1 || a.indexOf('QR') !== -1) {
+                img.src = qrResim;
+                img.style.cssText = 'width:140px; height:140px; border-radius:8px; background:#fff; padding:5px; cursor:pointer;';
+                img.onclick = function() { window.open(wpLink, '_blank'); };
+            }
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', duzelt);
+    } else {
+        duzelt();
+    }
+})();
+</script>
