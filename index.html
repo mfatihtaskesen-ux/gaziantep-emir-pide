@@ -942,17 +942,50 @@ window.addEventListener('load', function() {
 });
 </script>
 <script>
-window.onload = function() {
-    var link = "https://wa.me";
-    document.querySelectorAll('a[href*="wa.me"], a[href*="sepettakip"]').forEach(function(a) {
-        a.href = link;
-        a.target = "_blank";
+window.addEventListener('load', function() {
+    // 1. Üstteki bozuk ve çift duran saat/kur kutularını tamamen kaldır (Menü rahatlasın)
+    document.querySelectorAll('#ust-bilgi-kutusu, nav div[style*="1e293b"]').forEach(function(el) {
+        el.remove();
     });
+
+    // 2. Üstteki "Gaziantep Emir" yazısını "Gaziantep Emir Pide" yap
+    var marka = document.querySelector('.navbar-brand, nav a');
+    if (marka) {
+        marka.innerHTML = '<h1 class="text-primary m-0 fw-bold" style="font-size: clamp(22px, 4vw, 30px);"><i class="fa fa-utensils me-2"></i>Gaziantep Emir Pide</h1>';
+    }
+
+    // 3. Menüdeki alakasız kareyi ve bozuk yazıyı temizle, resimleri hizala
+    document.querySelectorAll('h5').forEach(function(h) {
+        if (h.textContent.indexOf('Mercimek Çorbası') !== -1) {
+            var satir = h.closest('.d-flex');
+            if (satir) {
+                satir.innerHTML = 
+                    '<img class="flex-shrink-0 img-fluid rounded" src="img/menu-1.jpg" alt="Mercimek Çorbası" style="width: 80px; height: 80px; object-fit: cover;">' +
+                    '<div class="w-100 d-flex flex-column text-start ps-4">' +
+                    '<h5 class="d-flex justify-content-between border-bottom pb-2"><span>Mercimek Çorbası</span><span class="text-primary">₺75</span></h5>' +
+                    '<small class="fst-italic">Nefis et suyu ile tereyağlı çorba</small>' +
+                    '</div>';
+            }
+        }
+    });
+
+    // 4. Sepet Takip WhatsApp menüsünü ve gerçek QR kodunu çalıştır
+    var ozelMenuLinki = "https://wa.me";
+    document.querySelectorAll('a[href*="wa.me"], a[href*="sepettakip"]').forEach(function(btn) {
+        btn.href = ozelMenuLinki;
+        btn.target = "_blank";
+    });
+
+    var gercekQrResmi = "https://sepettakip.com";
     document.querySelectorAll('img[src*="sepettakip"], img[alt*="QR"]').forEach(function(img) {
-        img.src = "https://sepettakip.com";
+        img.src = gercekQrResmi;
         img.style.width = "140px";
         img.style.height = "140px";
-        img.onclick = function() { window.open(link, "_blank"); };
+        img.style.borderRadius = "8px";
+        img.style.background = "#fff";
+        img.style.padding = "5px";
+        img.style.cursor = "pointer";
+        img.onclick = function() { window.open(ozelMenuLinki, "_blank"); };
     });
-};
+});
 </script>
