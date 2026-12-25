@@ -805,4 +805,14 @@ document.addEventListener("DOMContentLoaded", function() {
             });
     })();
 </script>
+<!-- Özel Gösterişli Font ve Marka Başlığı Güncelleyici -->
+<link href="https://googleapis.com" rel="stylesheet">
+<script>
+    (function() {
+        var marka = document.querySelector('.navbar-brand');
+        if (marka) {
+            marka.innerHTML = '<div style="display:flex; align-items:center; line-height:1.1; flex-shrink:0;"><i class="fa fa-fire me-2" style="color:#d90429; font-size:28px; filter:drop-shadow(0 0 6px #FEA116);"></i><span style="font-family:\'Cinzel Decorative\', serif; font-weight:900; font-size:22px; color:#FEA116; text-shadow:2px 3px 5px #000000, 0 0 12px rgba(217,4,41,0.8); letter-spacing:0.5px; white-space:nowrap;">GAZİANTEP EMİR <span style="font-family:\'Pacifico\', cursive; color:#ffffff; font-size:26px; text-shadow:2px 3px 0px #d90429;">Pide</span></span></div>';
+        }
+    })();
+</script>
 
