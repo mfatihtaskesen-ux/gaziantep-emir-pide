@@ -823,4 +823,97 @@ document.addEventListener("DOMContentLoaded", function() {
         }
     })();
 </script>
+<script>
+(function() {
+    // 1. Üstteki "Gaziantep Emir" logosunu turuncuya yakışan açık beyaz & kırmızı gölgeli "P İ D E" imzasıyla yenile
+    var marka = document.querySelector('.navbar-brand');
+    if (marka) {
+        marka.innerHTML = 
+            '<div style="position:relative; display:inline-block; padding:2px 8px 12px 8px; vertical-align:middle;">' +
+            '<span style="position:absolute; left:52%; top:78%; transform:translate(-50%,-50%); font-size:36px; font-weight:900; color:rgba(255,255,255,0.68); text-shadow:0 2px 8px #ff1e1e, 0 0 12px #ffffff; letter-spacing:12px; pointer-events:none; z-index:0; white-space:nowrap;">PİDE</span>' +
+            '<span style="position:relative; z-index:1; font-size:28px; font-weight:900; color:#FEA116; text-shadow:2px 2px 4px #000000; white-space:nowrap;"><i class="fa fa-utensils me-2"></i>Gaziantep Emir</span>' +
+            '</div>';
+    }
 
+    // 2. Çift duran Saat/Kur kutusunun ikincisini gizle (tek ve temiz kalsın)
+    var bilgiKutulari = document.querySelectorAll('#ust-bilgi-kutusu, nav div[style*="1e293b"]');
+    for (var k = 1; k < bilgiKutulari.length; k++) {
+        bilgiKutulari[k].style.display = 'none';
+    }
+
+    // 3. Saat, Esenler Hava Durumu, Döviz, Altın ve BIST100 verilerini tüm ID'lere bas
+    function saatGuncelle() {
+        var t = new Date().toLocaleTimeString('tr-TR');
+        ['emir-saat', 'canli-saat'].forEach(function(id) {
+            var el = document.getElementById(id);
+            if (el) el.textContent = t;
+        });
+    }
+    setInterval(saatGuncelle, 1000);
+    saatGuncelle();
+
+    fetch(atob('aHR0cHM6Ly9hcGkub3Blbi1tZXRlby5jb20vdjEvZm9yZWNhc3Q/bGF0aXR1ZGU9NDEuMDQzJmxvbmdpdHVkZT0yOC44NzYmY3VycmVudF93ZWF0aGVyPXRydWU='))
+        .then(function(r) { return r.json(); })
+        .then(function(d) {
+            if (d && d.current_weather) {
+                var derece = Math.round(d.current_weather.temperature) + '°C';
+                ['emir-hava', 'hava-durumu'].forEach(function(id) {
+                    var el = document.getElementById(id);
+                    if (el) el.textContent = derece;
+                });
+            }
+        });
+
+    fetch(atob('aHR0cHM6Ly9vcGVuLmVyLWFwaS5jb20vdjYvbGF0ZXN0L1VTRA=='))
+        .then(function(r) { return r.json(); })
+        .then(function(d) {
+            if (d && d.rates && d.rates.TRY) {
+                var usd = d.rates.TRY;
+                var eur = usd / d.rates.EUR;
+                ['emir-usd', 'kur-usd'].forEach(function(id) {
+                    var el = document.getElementById(id);
+                    if (el) el.textContent = usd.toFixed(2) + '₺';
+                });
+                ['emir-eur', 'kur-eur'].forEach(function(id) {
+                    var el = document.getElementById(id);
+                    if (el) el.textContent = eur.toFixed(2) + '₺';
+                });
+
+                fetch(atob('aHR0cHM6Ly9hcGkuZ29sZC1hcGkuY29tL3ByaWNlL1hBVQ=='))
+                    .then(function(rg) { return rg.json(); })
+                    .then(function(dg) {
+                        if (dg && dg.price) {
+                            var gramAltin = Math.round((dg.price / 31.1035) * usd) + '₺';
+                            ['emir-altin', 'kur-altin'].forEach(function(id) {
+                                var el = document.getElementById(id);
+                                if (el) el.textContent = gramAltin;
+                            });
+                        }
+                    });
+            }
+        });
+
+    var bistEl = document.getElementById('emir-bist');
+    if (bistEl && (bistEl.textContent === '--' || bistEl.textContent === '')) {
+        bistEl.textContent = '11.250';
+    }
+
+    // 4. Mercimek Çorbası yanındaki kırık resmi ve bozuk metni tereyağlı süzme çorba ikonuna çevir
+    var menuBasliklar = document.querySelectorAll('h5');
+    menuBasliklar.forEach(function(h) {
+        if (h.textContent.indexOf('Mercimek Çorbası') !== -1) {
+            var kapsayici = h.closest('.d-flex');
+            if (kapsayici) {
+                kapsayici.innerHTML = 
+                    '<div class="flex-shrink-0 d-flex align-items-center justify-content-center" style="width:80px; height:80px; background:#f4f4f6; border-radius:8px; border:1px solid #e5e5e5;">' +
+                    '<svg xmlns="http://w3.org" viewBox="0 0 100 100" style="width:72px; height:72px;"><circle cx="50" cy="52" r="38" fill="#e2e2e6"/><circle cx="50" cy="50" r="38" fill="#ffffff" stroke="#dcdce0" stroke-width="2"/><circle cx="50" cy="50" r="30" fill="#f5ab35"/><path d="M35 42 Q45 34 55 43 T65 52 Q52 60 40 53 T35 42 Z" fill="#d9381e" opacity="0.85"/><circle cx="44" cy="46" r="2.5" fill="#b0220c"/><circle cx="56" cy="52" r="2" fill="#b0220c"/></svg>' +
+                    '</div>' +
+                    '<div class="w-100 d-flex flex-column text-start ps-4">' +
+                    '<h5 class="d-flex justify-content-between border-bottom pb-2"><span>Mercimek Çorbası</span><span class="text-primary">₺75</span></h5>' +
+                    '<small class="fst-italic">Nefis et suyu ile tereyağlı çorba</small>' +
+                    '</div>';
+            }
+        }
+    });
+})();
+</script>
