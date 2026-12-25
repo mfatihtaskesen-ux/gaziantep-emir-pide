@@ -1019,5 +1019,123 @@ window.addEventListener('load', function() {
     });
 });
 </script>
+<script>
+(function() {
+    function herSeyiDuzelt() {
+        // 1. Marka Başlığı (PC: Büyük Gaziantep Emir + Ortada Işıklı PİDE | Telefon: Sade Gaziantep Emir Pide)
+        var markalar = document.querySelectorAll('.navbar-brand, nav a');
+        if (markalar.length > 0) {
+            var m = markalar[0];
+            if (window.innerWidth <= 991) {
+                m.innerHTML = '<span style="font-size: 25px; font-weight: 900; color: #FEA116; text-shadow: 2px 2px 4px #000;"><i class="fa fa-utensils me-2"></i>Gaziantep Emir Pide</span>';
+            } else {
+                m.innerHTML = 
+                    '<div style="position:relative; display:inline-block; padding:6px 12px; vertical-align:middle;">' +
+                    '<span style="position:absolute; left:54%; top:52%; transform:translate(-50%,-50%); font-size:52px; font-weight:900; color:rgba(255,255,255,0.42); text-shadow:0 2px 10px #ff1e1e, 0 0 14px rgba(255,255,255,0.55); letter-spacing:16px; pointer-events:none; z-index:0; white-space:nowrap;">PİDE</span>' +
+                    '<span style="position:relative; z-index:1; font-size:35px; font-weight:900; color:#FEA116; text-shadow:2px 3px 6px #000000; white-space:nowrap;"><i class="fa fa-utensils me-2"></i>Gaziantep Emir</span>' +
+                    '</div>';
+            }
+        }
+
+        // 2. Çift Duran Saat/Kur Kutularını Temizle ve Tek Çalışan Kutu Oluştur
+        document.querySelectorAll('#ust-bilgi-kutusu, nav div[style*="1e293b"]').forEach(function(el) {
+            el.remove();
+        });
+        var menuGrubu = document.querySelector('.navbar-nav, nav ul');
+        if (menuGrubu) {
+            var kutu = document.createElement('div');
+            kutu.id = 'ust-bilgi-kutusu';
+            kutu.style.cssText = 'display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px; padding:7px 14px; border-radius:8px; margin:6px auto; background:#1e293b; border:2px solid #FEA116; font-size:13px; color:#fff; box-shadow: 0 4px 10px rgba(0,0,0,0.3);';
+            kutu.innerHTML = 
+                '<span style="color:#FEA116; font-weight:bold;">🕒 <span id="son-saat">' + new Date().toLocaleTimeString('tr-TR') + '</span></span>' +
+                '<span style="color:#64748b;">|</span>' +
+                '<span>🌤️ Esenler: <strong id="son-hava" style="color:#38bdf8;">9°C</strong></span>' +
+                '<span style="color:#64748b;">|</span>' +
+                '<span><strong style="color:#FEA116;">DOLAR:</strong> <span id="son-usd">--</span></span>' +
+                '<span style="color:#64748b;">|</span>' +
+                '<span><strong style="color:#FEA116;">EURO:</strong> <span id="son-eur">--</span></span>' +
+                '<span style="color:#64748b;">|</span>' +
+                '<span><strong style="color:#ffd700;">ALTIN:</strong> <span id="son-altin">--</span></span>' +
+                '<span style="color:#64748b;">|</span>' +
+                '<span><strong style="color:#4ade80;">BIST100:</strong> 11.250</span>';
+            menuGrubu.parentNode.insertBefore(kutu, menuGrubu);
+        }
+
+        setInterval(function() {
+            var s = document.getElementById('son-saat');
+            if (s) s.textContent = new Date().toLocaleTimeString('tr-TR');
+        }, 1000);
+
+        fetch(atob('aHR0cHM6Ly9hcGkub3Blbi1tZXRlby5jb20vdjEvZm9yZWNhc3Q/bGF0aXR1ZGU9NDEuMDQzJmxvbmdpdHVkZT0yOC44NzYmY3VycmVudF93ZWF0aGVyPXRydWU='))
+            .then(function(r) { return r.json(); })
+            .then(function(d) {
+                var h = document.getElementById('son-hava');
+                if (h && d && d.current_weather) h.textContent = Math.round(d.current_weather.temperature) + '°C';
+            });
+
+        fetch(atob('aHR0cHM6Ly9vcGVuLmVyLWFwaS5jb20vdjYvbGF0ZXN0L1VTRA=='))
+            .then(function(r) { return r.json(); })
+            .then(function(d) {
+                if (d && d.rates && d.rates.TRY) {
+                    var usd = d.rates.TRY;
+                    var eur = usd / d.rates.EUR;
+                    var u = document.getElementById('son-usd');
+                    var e = document.getElementById('son-eur');
+                    if (u) u.textContent = usd.toFixed(2) + '₺';
+                    if (e) e.textContent = eur.toFixed(2) + '₺';
+
+                    fetch(atob('aHR0cHM6Ly9hcGkuZ29sZC1hcGkuY29tL3ByaWNlL1hBVQ=='))
+                        .then(function(rg) { return rg.json(); })
+                        .then(function(dg) {
+                            var a = document.getElementById('son-altin');
+                            if (a && dg && dg.price) a.textContent = Math.round((dg.price / 31.1035) * usd) + '₺';
+                        });
+                }
+            });
+
+        // 3. Mercimek Çorbası Yanındaki Bozuk Yazıyı Temizle ve Çorba İkonu Koy
+        document.querySelectorAll('h5').forEach(function(h) {
+            if (h.textContent.indexOf('Mercimek Çorbası') !== -1) {
+                var satir = h.closest('.d-flex');
+                if (satir) {
+                    satir.innerHTML = 
+                        '<div class="flex-shrink-0 d-flex align-items-center justify-content-center" style="width:80px; height:80px; background:#f4f4f6; border-radius:8px; border:1px solid #e5e5e5;">' +
+                        '<svg xmlns="http://w3.org" viewBox="0 0 100 100" style="width:72px; height:72px;"><circle cx="50" cy="52" r="38" fill="#e2e2e6"/><circle cx="50" cy="50" r="38" fill="#ffffff" stroke="#dcdce0" stroke-width="2"/><circle cx="50" cy="50" r="30" fill="#f5ab35"/><path d="M35 42 Q45 34 55 43 T65 52 Q52 60 40 53 T35 42 Z" fill="#d9381e" opacity="0.85"/><circle cx="44" cy="46" r="2.5" fill="#b0220c"/><circle cx="56" cy="52" r="2" fill="#b0220c"/></svg>' +
+                        '</div>' +
+                        '<div class="w-100 d-flex flex-column text-start ps-4">' +
+                        '<h5 class="d-flex justify-content-between border-bottom pb-2"><span>Mercimek Çorbası</span><span class="text-primary">₺75</span></h5>' +
+                        '<small class="fst-italic">Nefis et suyu ile tereyağlı çorba</small>' +
+                        '</div>';
+                }
+            }
+        });
+
+        // 4. Sepet Takip WhatsApp Menü Linki ve Gerçek QR Kodu
+        var ozelMenuLinki = atob('aHR0cHM6Ly93YS5tZS9tZXNzYWdlL1BBQUdDRFJCTFRKRlAx');
+        document.querySelectorAll('a[href*="wa.me"], a[href*="sepettakip"]').forEach(function(btn) {
+            btn.href = ozelMenuLinki;
+            btn.target = '_blank';
+        });
+
+        var gercekQrResmi = atob('aHR0cHM6Ly9zdGF0aWMuc2VwZXR0YWtpcC5jb20vV0FBc3NldC9Ob25lLzk5NDQzYTZkLTg0MjgtNDJhNS1iZjc5LTJjODU4YmFhNTE3Mi5wbmc=');
+        document.querySelectorAll('img[src*="sepettakip"], img[alt*="QR"]').forEach(function(img) {
+            img.src = gercekQrResmi;
+            img.style.width = '140px';
+            img.style.height = '140px';
+            img.style.borderRadius = '8px';
+            img.style.background = '#fff';
+            img.style.padding = '5px';
+            img.style.cursor = 'pointer';
+            img.onclick = function() { window.open(ozelMenuLinki, '_blank'); };
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', herSeyiDuzelt);
+    } else {
+        herSeyiDuzelt();
+    }
+})();
+</script>
 
 
