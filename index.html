@@ -919,34 +919,90 @@ document.addEventListener("DOMContentLoaded", function() {
 </script>
 <script>
 window.addEventListener('load', function() {
-    // 1. Marka Başlığını Bilgisayara ve Telefona Özel Ayrı Ayarla
+    // 1. Marka Başlığını Büyüt ve Bilgisayar/Telefon İçin Ayarla
     function logoyuAyarla() {
         var marka = document.querySelector('.navbar-brand');
         if (!marka) return;
 
         if (window.innerWidth <= 991) {
-            // TELEFON: Alttaki PİDE olmadan sade ve net "Gaziantep Emir Pide"
-            marka.innerHTML = '<span style="font-size: 24px; font-weight: 800; color: #FEA116; text-shadow: 2px 2px 4px #000;"><i class="fa fa-utensils me-2"></i>Gaziantep Emir Pide</span>';
+            marka.innerHTML = '<span style="font-size: 26px; font-weight: 900; color: #FEA116; text-shadow: 2px 2px 4px #000;"><i class="fa fa-utensils me-2"></i>Gaziantep Emir Pide</span>';
         } else {
-            // BİLGİSAYAR: "P İ D E" yazısı biraz daha yukarıda (top: 52%), tam ortada
             marka.innerHTML = 
-                '<div style="position:relative; display:inline-block; padding:4px 10px; vertical-align:middle;">' +
-                '<span style="position:absolute; left:54%; top:52%; transform:translate(-50%,-50%); font-size:42px; font-weight:900; color:rgba(255,255,255,0.38); text-shadow:0 2px 8px #ff1e1e, 0 0 12px rgba(255,255,255,0.5); letter-spacing:14px; pointer-events:none; z-index:0; white-space:nowrap;">PİDE</span>' +
-                '<span style="position:relative; z-index:1; font-size:28px; font-weight:900; color:#FEA116; text-shadow:2px 2px 5px #000000; white-space:nowrap;"><i class="fa fa-utensils me-2"></i>Gaziantep Emir</span>' +
+                '<div style="position:relative; display:inline-block; padding:6px 12px; vertical-align:middle;">' +
+                '<span style="position:absolute; left:54%; top:52%; transform:translate(-50%,-50%); font-size:52px; font-weight:900; color:rgba(255,255,255,0.42); text-shadow:0 2px 10px #ff1e1e, 0 0 14px rgba(255,255,255,0.55); letter-spacing:16px; pointer-events:none; z-index:0; white-space:nowrap;">PİDE</span>' +
+                '<span style="position:relative; z-index:1; font-size:35px; font-weight:900; color:#FEA116; text-shadow:2px 3px 6px #000000; white-space:nowrap;"><i class="fa fa-utensils me-2"></i>Gaziantep Emir</span>' +
                 '</div>';
         }
     }
     logoyuAyarla();
     window.addEventListener('resize', logoyuAyarla);
 
-    // 2. Sitedeki tüm WhatsApp ve Sepet Takip linklerini doğrudan özel menü linkinize bağla
+    // 2. Saat, Esenler Hava Durumu ve Kur Kutusunu Menü Arasına Geri Getir ve Çalıştır
+    var navCollapse = document.getElementById('navbarCollapse');
+    if (navCollapse && !document.getElementById('ust-bilgi-kutusu')) {
+        var bilgiKutusu = document.createElement('div');
+        bilgiKutusu.id = 'ust-bilgi-kutusu';
+        bilgiKutusu.style.cssText = 'display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px; padding:7px 14px; border-radius:8px; margin:6px auto; background:#1e293b; border:2px solid #FEA116; font-size:13px; color:#fff; box-shadow: 0 4px 10px rgba(0,0,0,0.3);';
+        bilgiKutusu.innerHTML = 
+            '<span style="color:#FEA116; font-weight:bold;">🕒 <span id="emir-saat">--:--:--</span></span>' +
+            '<span style="color:#64748b;">|</span>' +
+            '<span>🌤️ Esenler: <strong id="emir-hava" style="color:#38bdf8;">--°C</strong></span>' +
+            '<span style="color:#64748b;">|</span>' +
+            '<span><strong style="color:#FEA116;">DOLAR:</strong> <span id="emir-usd">--</span></span>' +
+            '<span style="color:#64748b;">|</span>' +
+            '<span><strong style="color:#FEA116;">EURO:</strong> <span id="emir-eur">--</span></span>' +
+            '<span style="color:#64748b;">|</span>' +
+            '<span><strong style="color:#ffd700;">ALTIN:</strong> <span id="emir-altin">--</span></span>' +
+            '<span style="color:#64748b;">|</span>' +
+            '<span><strong style="color:#4ade80;">BIST100:</strong> <span id="emir-bist">11.250</span></span>';
+        navCollapse.insertBefore(bilgiKutusu, navCollapse.firstChild);
+    }
+
+    function saatGuncelle() {
+        var el = document.getElementById('emir-saat');
+        if (el) el.textContent = new Date().toLocaleTimeString('tr-TR');
+    }
+    setInterval(saatGuncelle, 1000);
+    saatGuncelle();
+
+    fetch(atob('aHR0cHM6Ly9hcGkub3Blbi1tZXRlby5jb20vdjEvZm9yZWNhc3Q/bGF0aXR1ZGU9NDEuMDQzJmxvbmdpdHVkZT0yOC44NzYmY3VycmVudF93ZWF0aGVyPXRydWU='))
+        .then(function(r) { return r.json(); })
+        .then(function(d) {
+            var el = document.getElementById('emir-hava');
+            if (el && d && d.current_weather) {
+                el.textContent = Math.round(d.current_weather.temperature) + '°C';
+            }
+        });
+
+    fetch(atob('aHR0cHM6Ly9vcGVuLmVyLWFwaS5jb20vdjYvbGF0ZXN0L1VTRA=='))
+        .then(function(r) { return r.json(); })
+        .then(function(d) {
+            if (d && d.rates && d.rates.TRY) {
+                var usd = d.rates.TRY;
+                var eur = usd / d.rates.EUR;
+                var elUsd = document.getElementById('emir-usd');
+                var elEur = document.getElementById('emir-eur');
+                if (elUsd) elUsd.textContent = usd.toFixed(2) + '₺';
+                if (elEur) elEur.textContent = eur.toFixed(2) + '₺';
+
+                fetch(atob('aHR0cHM6Ly9hcGkuZ29sZC1hcGkuY29tL3ByaWNlL1hBVQ=='))
+                    .then(function(rg) { return rg.json(); })
+                    .then(function(dg) {
+                        var elAltin = document.getElementById('emir-altin');
+                        if (elAltin && dg && dg.price) {
+                            elAltin.textContent = Math.round((dg.price / 31.1035) * usd) + '₺';
+                        }
+                    });
+            }
+        });
+
+    // 3. Sepet Takip WhatsApp Menü Linki ve Gerçek QR Kodu
     var ozelMenuLinki = atob('aHR0cHM6Ly93YS5tZS9tZXNzYWdlL1BBQUdDRFJCTFRKRlAx');
     document.querySelectorAll('a[href*="wa.me"], a[href*="sepettakip"]').forEach(function(btn) {
         btn.href = ozelMenuLinki;
         btn.target = '_blank';
     });
 
-    // 3. Kırık QR kod resmini gerçek Sepet Takip QR kodunuzla değiştir ve tıklanabilir yap
     var gercekQrResmi = atob('aHR0cHM6Ly9zdGF0aWMuc2VwZXR0YWtpcC5jb20vV0FBc3NldC9Ob25lLzk5NDQzYTZkLTg0MjgtNDJhNS1iZjc5LTJjODU4YmFhNTE3Mi5wbmc=');
     document.querySelectorAll('img[src*="sepettakip"], img[alt*="QR"]').forEach(function(img) {
         img.src = gercekQrResmi;
