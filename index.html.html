@@ -695,4 +695,109 @@ document.addEventListener("DOMContentLoaded", function() {
             });
     })();
 </script>
+<script>
+(function() {
+    function tamamla() {
+        // 1. Üstteki çift duran boş saat kutularının ikisini de kaldır, yerine tek ve çalışan kutuyu koy
+        document.querySelectorAll('nav div, .navbar div').forEach(function(el) {
+            if (el.textContent.indexOf('Esenler:') !== -1 || el.textContent.indexOf('--:--:--') !== -1) {
+                el.remove();
+            }
+        });
+
+        // 2. Marka Başlığı (Telefonda sade "Gaziantep Emir Pide", Bilgisayarda ortada beyaz-kırmızı ışıklı "P İ D E")
+        var marka = document.querySelector('.navbar-brand, nav a');
+        if (marka) {
+            if (window.innerWidth <= 991) {
+                marka.innerHTML = '<span style="font-size:24px; font-weight:900; color:#FEA116; text-shadow:2px 2px 4px #000;"><i class="fa fa-utensils me-2"></i>Gaziantep Emir Pide</span>';
+            } else {
+                marka.innerHTML = 
+                    '<div style="position:relative; display:inline-block; padding:4px 10px; vertical-align:middle;">' +
+                    '<span style="position:absolute; left:54%; top:52%; transform:translate(-50%,-50%); font-size:48px; font-weight:900; color:rgba(255,255,255,0.42); text-shadow:0 2px 10px #ff1e1e, 0 0 14px rgba(255,255,255,0.55); letter-spacing:14px; pointer-events:none; z-index:0; white-space:nowrap;">PİDE</span>' +
+                    '<span style="position:relative; z-index:1; font-size:32px; font-weight:900; color:#FEA116; text-shadow:2px 3px 6px #000000; white-space:nowrap;"><i class="fa fa-utensils me-2"></i>Gaziantep Emir</span>' +
+                    '</div>';
+            }
+        }
+
+        // 3. Tek ve Çalışan Saat, Esenler Hava Durumu ve Kur Kutusunu Ekle
+        var menu = document.querySelector('.navbar-nav, nav ul');
+        if (menu && !document.getElementById('emir-bilgi-tek')) {
+            var kutu = document.createElement('div');
+            kutu.id = 'emir-bilgi-tek';
+            kutu.style.cssText = 'display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px; padding:6px 12px; border-radius:6px; margin:6px auto; background:#1e293b; border:1px solid #FEA116; font-size:12px; color:#fff;';
+            kutu.innerHTML = 
+                '<span style="color:#FEA116; font-weight:bold;">🕒 <span id="t-saat">--:--:--</span></span>' +
+                '<span>|</span>' +
+                '<span>🌤️ Esenler: <strong id="t-hava" style="color:#38bdf8;">--°C</strong></span>' +
+                '<span>|</span>' +
+                '<span><strong style="color:#FEA116;">DOLAR:</strong> <span id="t-usd">--</span></span>' +
+                '<span>|</span>' +
+                '<span><strong style="color:#FEA116;">EURO:</strong> <span id="t-eur">--</span></span>' +
+                '<span>|</span>' +
+                '<span><strong style="color:#ffd700;">ALTIN:</strong> <span id="t-altin">--</span></span>';
+            menu.parentNode.insertBefore(kutu, menu);
+        }
+
+        setInterval(function() {
+            var s = document.getElementById('t-saat');
+            if (s) s.textContent = new Date().toLocaleTimeString('tr-TR');
+        }, 1000);
+
+        fetch(atob('aHR0cHM6Ly9hcGkub3Blbi1tZXRlby5jb20vdjEvZm9yZWNhc3Q/bGF0aXR1ZGU9NDEuMDQzJmxvbmdpdHVkZT0yOC44NzYmY3VycmVudF93ZWF0aGVyPXRydWU='))
+            .then(function(r) { return r.json(); })
+            .then(function(d) {
+                var h = document.getElementById('t-hava');
+                if (h && d && d.current_weather) h.textContent = Math.round(d.current_weather.temperature) + '°C';
+            });
+
+        fetch(atob('aHR0cHM6Ly9vcGVuLmVyLWFwaS5jb20vdjYvbGF0ZXN0L1VTRA=='))
+            .then(function(r) { return r.json(); })
+            .then(function(d) {
+                if (d && d.rates && d.rates.TRY) {
+                    var usd = d.rates.TRY;
+                    var eur = usd / d.rates.EUR;
+                    var u = document.getElementById('t-usd');
+                    var e = document.getElementById('t-eur');
+                    if (u) u.textContent = usd.toFixed(2) + '₺';
+                    if (e) e.textContent = eur.toFixed(2) + '₺';
+
+                    fetch(atob('aHR0cHM6Ly9hcGkuZ29sZC1hcGkuY29tL3ByaWNlL1hBVQ=='))
+                        .then(function(rg) { return rg.json(); })
+                        .then(function(dg) {
+                            var a = document.getElementById('t-altin');
+                            if (a && dg && dg.price) a.textContent = Math.round((dg.price / 31.1035) * usd) + '₺';
+                        });
+                }
+            });
+
+        // 4. Tüm WhatsApp butonlarını ve QR kodunu Sepet Takip menünüze bağla
+        var wpLink = atob('aHR0cHM6Ly93YS5tZS9tZXNzYWdlL1BBQUdDRFJCTFRKRlAx');
+        var qrResim = atob('aHR0cHM6Ly9zdGF0aWMuc2VwZXR0YWtpcC5jb20vV0FBc3NldC9Ob25lLzk5NDQzYTZkLTg0MjgtNDJhNS1iZjc5LTJjODU4YmFhNTE3Mi5wbmc=');
+
+        document.querySelectorAll('a').forEach(function(a) {
+            var h = a.getAttribute('href') || '';
+            if (h.indexOf('wa.me') !== -1 || h.indexOf('sepettakip') !== -1) {
+                a.href = wpLink;
+                a.target = '_blank';
+            }
+        });
+
+        document.querySelectorAll('img').forEach(function(img) {
+            var s = img.getAttribute('src') || '';
+            var a = img.getAttribute('alt') || '';
+            if (s.indexOf('sepettakip') !== -1 || a.indexOf('QR') !== -1) {
+                img.src = qrResim;
+                img.style.cssText = 'width:140px; height:140px; border-radius:8px; background:#fff; padding:5px; cursor:pointer;';
+                img.onclick = function() { window.open(wpLink, '_blank'); };
+            }
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', tamamla);
+    } else {
+        tamamla();
+    }
+})();
+</script>
 
