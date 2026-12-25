@@ -745,70 +745,84 @@ document.addEventListener("DOMContentLoaded", function() {
 
 <script>
 (function() {
-    var nav = document.querySelector('nav.navbar, .navbar');
-    if (nav) {
-        if (!document.getElementById('mobil-sabit-serit')) {
-            var serit = document.createElement('div');
-            serit.id = 'mobil-sabit-serit';
-            serit.innerHTML = 
-                '<span style="color:#FEA116; font-weight:bold;">🕒 <span id="ms-saat">' + new Date().toLocaleTimeString('tr-TR') + '</span></span>' +
-                '<span>|</span>' +
-                '<span>🌤️ Esenler: <strong id="ms-hava" style="color:#38bdf8;">8°C</strong></span>' +
-                '<span>|</span>' +
-                '<span><strong style="color:#FEA116;">$:</strong> <span id="ms-usd">--</span></span>' +
-                '<span><strong style="color:#FEA116;">€:</strong> <span id="ms-eur">--</span></span>' +
-                '<span><strong style="color:#ffd700;">Altın:</strong> <span id="ms-altin">--</span></span>';
-            nav.appendChild(serit);
+    var guncelHava = "8°C";
+    var guncelUsd = "--";
+    var guncelEur = "--";
+    var guncelAltin = "--";
+
+    function kalkanCalistir() {
+        var nav = document.querySelector('nav.navbar, .navbar');
+        if (nav) {
+            if (!document.getElementById('mobil-sabit-serit')) {
+                var serit = document.createElement('div');
+                serit.id = 'mobil-sabit-serit';
+                serit.innerHTML = 
+                    '<span style="color:#FEA116; font-weight:bold;">🕒 <span id="ms-saat">' + new Date().toLocaleTimeString('tr-TR') + '</span></span>' +
+                    '<span>|</span>' +
+                    '<span>🌤️ Esenler: <strong id="ms-hava" style="color:#38bdf8;">' + guncelHava + '</strong></span>' +
+                    '<span>|</span>' +
+                    '<span><strong style="color:#FEA116;">$:</strong> <span id="ms-usd">' + guncelUsd + '</span></span>' +
+                    '<span><strong style="color:#FEA116;">€:</strong> <span id="ms-eur">' + guncelEur + '</span></span>' +
+                    '<span><strong style="color:#ffd700;">Altın:</strong> <span id="ms-altin">' + guncelAltin + '</span></span>';
+                nav.appendChild(serit);
+            }
+
+            if (!document.getElementById('mobil-acilir-menu')) {
+                var mMenu = document.createElement('div');
+                mMenu.id = 'mobil-acilir-menu';
+                mMenu.innerHTML = 
+                    '<a href="#">Ana Sayfa</a>' +
+                    '<a href="#hakkimizda">Hakkımızda</a>' +
+                    '<a href="#menu">Menü</a>' +
+                    '<a href="#ekibimiz">Ekibimiz</a>' +
+                    '<a href="#iletisim">İletişim</a>' +
+                    '<a href="' + atob('aHR0cHM6Ly93YS5tZS9tZXNzYWdlL1BBQUdDRFJCTFRKRlAx') + '" target="_blank" style="background:#FEA116; color:#0F172B !important; border-radius:6px; padding:8px !important; border:none;">WhatsApp Sipariş Ver</a>';
+                nav.appendChild(mMenu);
+            }
+
+            var menuBtn = document.querySelector('.navbar-toggler');
+            if (menuBtn && !menuBtn.dataset.hazir) {
+                menuBtn.dataset.hazir = "1";
+                menuBtn.style.cssText = 'border: 2px solid #FEA116 !important; padding: 6px 10px !important;';
+                menuBtn.innerHTML = '<span class="fa fa-bars" style="color:#FEA116; font-size:20px;"></span>';
+                menuBtn.onclick = function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    var m = document.getElementById('mobil-acilir-menu');
+                    if (m) m.classList.toggle('acik');
+                };
+            }
         }
 
-        if (!document.getElementById('mobil-acilir-menu')) {
-            var mMenu = document.createElement('div');
-            mMenu.id = 'mobil-acilir-menu';
-            mMenu.innerHTML = 
-                '<a href="#">Ana Sayfa</a>' +
-                '<a href="#hakkimizda">Hakkımızda</a>' +
-                '<a href="#menu">Menü</a>' +
-                '<a href="#ekibimiz">Ekibimiz</a>' +
-                '<a href="#iletisim">İletişim</a>' +
-                '<a href="' + atob('aHR0cHM6Ly93YS5tZS9tZXNzYWdlL1BBQUdDRFJCTFRKRlAx') + '" target="_blank" style="background:#FEA116; color:#0F172B !important; border-radius:6px; padding:8px !important; border:none;">WhatsApp Sipariş Ver</a>';
-            nav.appendChild(mMenu);
+        var marka = document.querySelector('.navbar-brand');
+        if (marka) {
+            if (window.innerWidth <= 991 && marka.innerHTML.indexOf('Gaziantep Emir Pide') === -1) {
+                marka.innerHTML = '<span style="font-size:23px; font-weight:900; color:#FEA116; text-shadow:2px 2px 4px #000;"><i class="fa fa-utensils me-2"></i>Gaziantep Emir Pide</span>';
+            } else if (window.innerWidth > 991 && marka.innerHTML.indexOf('PİDE') === -1) {
+                marka.innerHTML = 
+                    '<div style="position:relative; display:inline-block; padding:4px 10px; vertical-align:middle;">' +
+                    '<span style="position:absolute; left:54%; top:52%; transform:translate(-50%,-50%); font-size:48px; font-weight:900; color:rgba(255,255,255,0.42); text-shadow:0 2px 10px #ff1e1e, 0 0 14px rgba(255,255,255,0.55); letter-spacing:14px; pointer-events:none; z-index:0; white-space:nowrap;">PİDE</span>' +
+                    '<span style="position:relative; z-index:1; font-size:32px; font-weight:900; color:#FEA116; text-shadow:2px 3px 6px #000000; white-space:nowrap;"><i class="fa fa-utensils me-2"></i>Gaziantep Emir</span>' +
+                    '</div>';
+            }
         }
 
-        var menuBtn = document.querySelector('.navbar-toggler');
-        if (menuBtn) {
-            menuBtn.style.cssText = 'border: 2px solid #FEA116 !important; padding: 6px 10px !important;';
-            menuBtn.innerHTML = '<span class="fa fa-bars" style="color:#FEA116; font-size:20px;"></span>';
-            menuBtn.onclick = function(e) {
-                e.preventDefault();
-                var m = document.getElementById('mobil-acilir-menu');
-                if (m) m.classList.toggle('acik');
-            };
-        }
-    }
-
-    var marka = document.querySelector('.navbar-brand');
-    if (marka) {
-        if (window.innerWidth <= 991) {
-            marka.innerHTML = '<span style="font-size:23px; font-weight:900; color:#FEA116; text-shadow:2px 2px 4px #000;"><i class="fa fa-utensils me-2"></i>Gaziantep Emir Pide</span>';
-        } else {
-            marka.innerHTML = 
-                '<div style="position:relative; display:inline-block; padding:4px 10px; vertical-align:middle;">' +
-                '<span style="position:absolute; left:54%; top:52%; transform:translate(-50%,-50%); font-size:48px; font-weight:900; color:rgba(255,255,255,0.42); text-shadow:0 2px 10px #ff1e1e, 0 0 14px rgba(255,255,255,0.55); letter-spacing:14px; pointer-events:none; z-index:0; white-space:nowrap;">PİDE</span>' +
-                '<span style="position:relative; z-index:1; font-size:32px; font-weight:900; color:#FEA116; text-shadow:2px 3px 6px #000000; white-space:nowrap;"><i class="fa fa-utensils me-2"></i>Gaziantep Emir</span>' +
-                '</div>';
-        }
-    }
-
-    setInterval(function() {
         var s = document.getElementById('ms-saat');
         if (s) s.textContent = new Date().toLocaleTimeString('tr-TR');
-    }, 1000);
+    }
+
+    // Her 1 saniyede bir kontrol et: Şablon silse bile anında geri koyar!
+    setInterval(kalkanCalistir, 1000);
+    kalkanCalistir();
 
     fetch(atob('aHR0cHM6Ly9hcGkub3Blbi1tZXRlby5jb20vdjEvZm9yZWNhc3Q/bGF0aXR1ZGU9NDEuMDQzJmxvbmdpdHVkZT0yOC44NzYmY3VycmVudF93ZWF0aGVyPXRydWU='))
         .then(function(r) { return r.json(); })
         .then(function(d) {
-            var h = document.getElementById('ms-hava');
-            if (h && d && d.current_weather) h.textContent = Math.round(d.current_weather.temperature) + '°C';
+            if (d && d.current_weather) {
+                guncelHava = Math.round(d.current_weather.temperature) + '°C';
+                var h = document.getElementById('ms-hava');
+                if (h) h.textContent = guncelHava;
+            }
         });
 
     fetch(atob('aHR0cHM6Ly9vcGVuLmVyLWFwaS5jb20vdjYvbGF0ZXN0L1VTRA=='))
@@ -817,33 +831,24 @@ document.addEventListener("DOMContentLoaded", function() {
             if (d && d.rates && d.rates.TRY) {
                 var usd = d.rates.TRY;
                 var eur = usd / d.rates.EUR;
+                guncelUsd = usd.toFixed(2) + '₺';
+                guncelEur = eur.toFixed(2) + '₺';
                 var u = document.getElementById('ms-usd');
                 var e = document.getElementById('ms-eur');
-                if (u) u.textContent = usd.toFixed(2) + '₺';
-                if (e) e.textContent = eur.toFixed(2) + '₺';
+                if (u) u.textContent = guncelUsd;
+                if (e) e.textContent = guncelEur;
 
                 fetch(atob('aHR0cHM6Ly9hcGkuZ29sZC1hcGkuY29tL3ByaWNlL1hBVQ=='))
                     .then(function(rg) { return rg.json(); })
                     .then(function(dg) {
-                        var a = document.getElementById('ms-altin');
-                        if (a && dg && dg.price) a.textContent = Math.round((dg.price / 31.1035) * usd) + '₺';
+                        if (dg && dg.price) {
+                            guncelAltin = Math.round((dg.price / 31.1035) * usd) + '₺';
+                            var a = document.getElementById('ms-altin');
+                            if (a) a.textContent = guncelAltin;
+                        }
                     });
             }
         });
-
-    document.querySelectorAll('h5').forEach(function(h) {
-        if (h.textContent.indexOf('Mercimek Çorbası') !== -1) {
-            var satir = h.closest('.d-flex');
-            if (satir) {
-                satir.innerHTML = 
-                    '<img class="flex-shrink-0 img-fluid rounded" src="img/menu-1.jpg" alt="Mercimek Çorbası" style="width:80px; height:80px; object-fit:cover;">' +
-                    '<div class="w-100 d-flex flex-column text-start ps-4">' +
-                    '<h5 class="d-flex justify-content-between border-bottom pb-2"><span>Mercimek Çorbası</span><span class="text-primary">₺75</span></h5>' +
-                    '<small class="fst-italic">Nefis et suyu ile tereyağlı çorba</small>' +
-                    '</div>';
-            }
-        }
-    });
 
     var wpLink = atob('aHR0cHM6Ly93YS5tZS9tZXNzYWdlL1BBQUdDRFJCTFRKRlAx');
     var qrResim = atob('aHR0cHM6Ly9zdGF0aWMuc2VwZXR0YWtpcC5jb20vV0FBc3NldC9Ob25lLzk5NDQzYTZkLTg0MjgtNDJhNS1iZjc5LTJjODU4YmFhNTE3Mi5wbmc=');
