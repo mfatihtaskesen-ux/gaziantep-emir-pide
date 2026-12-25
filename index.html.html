@@ -697,27 +697,41 @@ document.addEventListener("DOMContentLoaded", function() {
 </script>
 <style>
 @media (max-width: 991px) {
+    /* 1. %20 Nakit İade Kutusunda Rozeti Üste, Yazıyı Altına Al (Dikey Sıkışmayı Bitirir) */
+    div[style*="d90429"] .d-flex {
+        flex-direction: column !important;
+        text-align: center !important;
+        gap: 10px !important;
+    }
+    div[style*="d90429"] p {
+        font-size: 15px !important;
+        line-height: 1.4 !important;
+        width: 100% !important;
+    }
+
+    /* 2. Eski Taşan Saat Kutusunu Gizle, Yerine Telefona Tam Oturan Şeridi Göster */
+    nav div[style*="white-space: nowrap"],
+    .navbar div[style*="white-space: nowrap"] {
+        display: none !important;
+    }
     #mobil-sabit-serit {
         display: flex !important;
-        visibility: visible !important;
-        opacity: 1 !important;
         width: 100% !important;
         flex-wrap: wrap !important;
-        align-items: center !important;
         justify-content: center !important;
         gap: 8px !important;
         padding: 6px 8px !important;
         margin-top: 8px !important;
-        background-color: #1e293b !important;
+        background: #1e293b !important;
         border-top: 1px solid #FEA116 !important;
         border-bottom: 1px solid #FEA116 !important;
         font-size: 12px !important;
-        color: #ffffff !important;
+        color: #fff !important;
     }
     #mobil-acilir-menu {
         display: none;
         width: 100%;
-        background-color: #0F172B;
+        background: #0F172B;
         border-top: 1px solid #FEA116;
         padding: 12px;
         text-align: center;
@@ -728,13 +742,14 @@ document.addEventListener("DOMContentLoaded", function() {
         gap: 10px !important;
     }
     #mobil-acilir-menu a {
-        color: #ffffff !important;
+        color: #fff !important;
         font-weight: 700 !important;
         font-size: 16px !important;
         text-decoration: none !important;
         padding: 6px 0 !important;
-        border-bottom: 1px solid rgba(255,255,255,0.1);
     }
+
+    /* 3. Migros & Trendyol Kutularını Genişlet ve Turuncu Yap */
     div[style*="dashed #FEA116"] {
         padding: 15px 6px !important;
         margin: 10px 0 !important;
@@ -772,4 +787,88 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 }
 </style>
+
+<script>
+(function() {
+    var nav = document.querySelector('nav.navbar, .navbar');
+    if (nav) {
+        if (!document.getElementById('mobil-sabit-serit')) {
+            var serit = document.createElement('div');
+            serit.id = 'mobil-sabit-serit';
+            serit.innerHTML = '<span style="color:#FEA116;font-weight:bold;">🕒 <span id="ms-saat">' + new Date().toLocaleTimeString('tr-TR') + '</span></span> | <span>🌤️ Esenler: <strong id="ms-hava" style="color:#38bdf8;">8°C</strong></span> | <span><strong style="color:#FEA116;">$:</strong> <span id="ms-usd">--</span></span> <span><strong style="color:#FEA116;">€:</strong> <span id="ms-eur">--</span></span> <span><strong style="color:#ffd700;">Altın:</strong> <span id="ms-altin">--</span></span>';
+            nav.appendChild(serit);
+        }
+        if (!document.getElementById('mobil-acilir-menu')) {
+            var mMenu = document.createElement('div');
+            mMenu.id = 'mobil-acilir-menu';
+            mMenu.innerHTML = '<a href="#">Ana Sayfa</a><a href="#hakkimizda">Hakkımızda</a><a href="#menu">Menü</a><a href="#ekibimiz">Ekibimiz</a><a href="#iletisim">İletişim</a>';
+            nav.appendChild(mMenu);
+        }
+        var menuBtn = document.querySelector('.navbar-toggler');
+        if (menuBtn) {
+            menuBtn.style.cssText = 'border: 2px solid #FEA116 !important; padding: 6px 10px !important;';
+            menuBtn.innerHTML = '<span class="fa fa-bars" style="color:#FEA116; font-size:20px;"></span>';
+            menuBtn.onclick = function(e) {
+                e.preventDefault();
+                document.getElementById('mobil-acilir-menu').classList.toggle('acik');
+            };
+        }
+    }
+
+    var marka = document.querySelector('.navbar-brand');
+    if (marka) {
+        if (window.innerWidth <= 991) {
+            marka.innerHTML = '<span style="font-size:23px;font-weight:900;color:#FEA116;"><i class="fa fa-utensils me-2"></i>Gaziantep Emir Pide</span>';
+        } else {
+            marka.innerHTML = '<div style="position:relative;display:inline-block;padding:4px 10px;"><span style="position:absolute;left:54%;top:52%;transform:translate(-50%,-50%);font-size:48px;font-weight:900;color:rgba(255,255,255,0.42);text-shadow:0 2px 10px #ff1e1e;letter-spacing:14px;pointer-events:none;z-index:0;white-space:nowrap;">PİDE</span><span style="position:relative;z-index:1;font-size:32px;font-weight:900;color:#FEA116;text-shadow:2px 3px 6px #000;white-space:nowrap;"><i class="fa fa-utensils me-2"></i>Gaziantep Emir</span></div>';
+        }
+    }
+
+    setInterval(function() {
+        var s = document.getElementById('ms-saat');
+        if (s) s.textContent = new Date().toLocaleTimeString('tr-TR');
+    }, 1000);
+
+    fetch(atob('aHR0cHM6Ly9hcGkub3Blbi1tZXRlby5jb20vdjEvZm9yZWNhc3Q/bGF0aXR1ZGU9NDEuMDQzJmxvbmdpdHVkZT0yOC44NzYmY3VycmVudF93ZWF0aGVyPXRydWU='))
+        .then(function(r) { return r.json(); })
+        .then(function(d) {
+            var h = document.getElementById('ms-hava');
+            if (h && d && d.current_weather) h.textContent = Math.round(d.current_weather.temperature) + '°C';
+        });
+
+    fetch(atob('aHR0cHM6Ly9vcGVuLmVyLWFwaS5jb20vdjYvbGF0ZXN0L1VTRA=='))
+        .then(function(r) { return r.json(); })
+        .then(function(d) {
+            if (d && d.rates && d.rates.TRY) {
+                var usd = d.rates.TRY;
+                var eur = usd / d.rates.EUR;
+                var u = document.getElementById('ms-usd');
+                var e = document.getElementById('ms-eur');
+                if (u) u.textContent = usd.toFixed(2) + '₺';
+                if (e) e.textContent = eur.toFixed(2) + '₺';
+
+                fetch(atob('aHR0cHM6Ly9hcGkuZ29sZC1hcGkuY29tL3ByaWNlL1hBVQ=='))
+                    .then(function(rg) { return rg.json(); })
+                    .then(function(dg) {
+                        var a = document.getElementById('ms-altin');
+                        if (a && dg && dg.price) a.textContent = Math.round((dg.price / 31.1035) * usd) + '₺';
+                    });
+            }
+        });
+
+    var wpLink = atob('aHR0cHM6Ly93YS5tZS9tZXNzYWdlL1BBQUdDRFJCTFRKRlAx');
+    var qrResim = atob('aHR0cHM6Ly9zdGF0aWMuc2VwZXR0YWtpcC5jb20vV0FBc3NldC9Ob25lLzk5NDQzYTZkLTg0MjgtNDJhNS1iZjc5LTJjODU4YmFhNTE3Mi5wbmc=');
+
+    document.querySelectorAll('a[href*="wa.me"], a[href*="sepettakip"]').forEach(function(a) {
+        a.href = wpLink;
+        a.target = '_blank';
+    });
+
+    document.querySelectorAll('img[src*="sepettakip"], img[alt*="QR"]').forEach(function(img) {
+        img.src = qrResim;
+        img.style.cssText = 'width:140px;height:140px;border-radius:8px;background:#fff;padding:5px;cursor:pointer;';
+        img.onclick = function() { window.open(wpLink, '_blank'); };
+    });
+})();
+</script>
 
