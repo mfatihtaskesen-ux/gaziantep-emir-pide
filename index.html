@@ -989,3 +989,69 @@ window.addEventListener('load', function() {
     });
 });
 </script>
+<script>
+(function() {
+    // 1. Üstteki çift duran boş saat/kur kutularını tamamen temizle (Menüyü düzeltir)
+    var tumDivler = document.querySelectorAll('nav div, .navbar div');
+    for (var i = 0; i < tumDivler.length; i++) {
+        if (tumDivler[i].textContent.indexOf('Esenler:') !== -1 || tumDivler[i].textContent.indexOf('--:--:--') !== -1) {
+            tumDivler[i].style.display = 'none';
+        }
+    }
+
+    // 2. Marka adını "Gaziantep Emir Pide" yap (PC'de ortada şık PİDE imzası, Telefonda sade ve net)
+    var marka = document.querySelector('.navbar-brand, nav a');
+    if (marka) {
+        if (window.innerWidth <= 991) {
+            marka.innerHTML = '<span style="font-size:24px; font-weight:900; color:#FEA116;"><i class="fa fa-utensils me-2"></i>Gaziantep Emir Pide</span>';
+        } else {
+            marka.innerHTML = 
+                '<div style="position:relative; display:inline-block; padding:4px 10px;">' +
+                '<span style="position:absolute; left:54%; top:52%; transform:translate(-50%,-50%); font-size:48px; font-weight:900; color:rgba(255,255,255,0.4); text-shadow:0 2px 8px #ff1e1e; letter-spacing:14px; pointer-events:none; z-index:0; white-space:nowrap;">PİDE</span>' +
+                '<span style="position:relative; z-index:1; font-size:32px; font-weight:900; color:#FEA116; text-shadow:2px 2px 5px #000; white-space:nowrap;"><i class="fa fa-utensils me-2"></i>Gaziantep Emir</span>' +
+                '</div>';
+        }
+    }
+
+    // 3. Menüdeki alakasız kareyi ve bozuk "style=width:80px>" yazısını sil, Mercimek Çorbası resmini düzelt
+    document.body.innerHTML = document.body.innerHTML.replace('style="width:80px"&gt;', '').replace('style="width:80px">', '');
+    var basliklar = document.querySelectorAll('h5');
+    for (var j = 0; j < basliklar.length; j++) {
+        if (basliklar[j].textContent.indexOf('Mercimek Çorbası') !== -1) {
+            var kutu = basliklar[j].closest('.d-flex');
+            if (kutu) {
+                var eskiImg = kutu.querySelector('img');
+                if (eskiImg) {
+                    eskiImg.src = 'img/menu-1.jpg';
+                    eskiImg.style.cssText = 'width:80px !important; height:80px !important; min-width:80px !important; object-fit:cover !important; border-radius:8px !important;';
+                }
+            }
+        }
+    }
+
+    // 4. Tüm WhatsApp butonlarını ve QR kodunu doğrudan Sepet Takip menünüze bağla
+    var p = 'https://';
+    var wpLink = p + 'wa.me/message/PAAGCDRBLTJFP1';
+    var qrResim = p + 'https://sepettakip.com';
+
+    var linkler = document.querySelectorAll('a');
+    for (var k = 0; k < linkler.length; k++) {
+        var h = linkler[k].getAttribute('href') || '';
+        if (h.indexOf('wa.me') !== -1 || h.indexOf('sepettakip') !== -1) {
+            linkler[k].href = wpLink;
+            linkler[k].target = '_blank';
+        }
+    }
+
+    var resimler = document.querySelectorAll('img');
+    for (var m = 0; m < resimler.length; m++) {
+        var s = resimler[m].getAttribute('src') || '';
+        var a = resimler[m].getAttribute('alt') || '';
+        if (s.indexOf('sepettakip') !== -1 || a.indexOf('QR') !== -1) {
+            resimler[m].src = qrResim;
+            resimler[m].style.cssText = 'width:140px; height:140px; border-radius:8px; background:#fff; padding:5px; cursor:pointer;';
+            resimler[m].onclick = function() { window.open(wpLink, '_blank'); };
+        }
+    }
+})();
+</script>
