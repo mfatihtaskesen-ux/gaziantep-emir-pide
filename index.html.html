@@ -695,101 +695,80 @@ document.addEventListener("DOMContentLoaded", function() {
             });
     })();
 </script>
+<style>
+@media (max-width: 991px) {
+    #mobil-sabit-serit {
+        display: flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        width: 100% !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 8px !important;
+        padding: 6px 8px !important;
+        margin-top: 8px !important;
+        background-color: #1e293b !important;
+        border-top: 1px solid #FEA116 !important;
+        border-bottom: 1px solid #FEA116 !important;
+        font-size: 12px !important;
+        color: #ffffff !important;
+        position: relative !important;
+        z-index: 9999 !important;
+    }
+}
+@media (min-width: 992px) {
+    #mobil-sabit-serit {
+        display: none !important;
+    }
+}
+</style>
+
 <script>
 (function() {
-    function duzenle() {
-        // 1. Bilgisayarda oluşan dikey fazlalık kutuyu temizle
-        var eskiKutu = document.getElementById('kalici-bilgi-kutusu');
-        if (eskiKutu) eskiKutu.remove();
+    var nav = document.querySelector('nav.navbar, .navbar');
+    if (nav && !document.getElementById('mobil-sabit-serit')) {
+        var serit = document.createElement('div');
+        serit.id = 'mobil-sabit-serit';
+        serit.innerHTML = 
+            '<span style="color:#FEA116; font-weight:bold;">🕒 <span id="ms-saat">' + new Date().toLocaleTimeString('tr-TR') + '</span></span>' +
+            '<span>|</span>' +
+            '<span>🌤️ Esenler: <strong id="ms-hava" style="color:#38bdf8;">8°C</strong></span>' +
+            '<span>|</span>' +
+            '<span><strong style="color:#FEA116;">$:</strong> <span id="ms-usd">--</span></span>' +
+            '<span><strong style="color:#FEA116;">€:</strong> <span id="ms-eur">--</span></span>' +
+            '<span><strong style="color:#ffd700;">Altın:</strong> <span id="ms-altin">--</span></span>';
+        nav.appendChild(serit);
+    }
 
-        // 2. Telefonda sağ üst menü çizgilerini (≡) turuncu ve belirgin yap
-        var menuBtn = document.querySelector('.navbar-toggler');
-        if (menuBtn) {
-            menuBtn.style.cssText = 'border: 2px solid #FEA116 !important; padding: 6px 10px !important;';
-            menuBtn.innerHTML = '<span class="fa fa-bars" style="color:#FEA116; font-size:20px;"></span>';
+    var menuBtn = document.querySelector('.navbar-toggler');
+    if (menuBtn) {
+        menuBtn.style.cssText = 'border: 2px solid #FEA116 !important; padding: 6px 10px !important;';
+        menuBtn.innerHTML = '<span class="fa fa-bars" style="color:#FEA116; font-size:20px;"></span>';
+    }
+
+    var marka = document.querySelector('.navbar-brand');
+    if (marka) {
+        if (window.innerWidth <= 991) {
+            marka.innerHTML = '<span style="font-size:23px; font-weight:900; color:#FEA116; text-shadow:2px 2px 4px #000;"><i class="fa fa-utensils me-2"></i>Gaziantep Emir Pide</span>';
+        } else {
+            marka.innerHTML = 
+                '<div style="position:relative; display:inline-block; padding:4px 10px; vertical-align:middle;">' +
+                '<span style="position:absolute; left:54%; top:52%; transform:translate(-50%,-50%); font-size:48px; font-weight:900; color:rgba(255,255,255,0.42); text-shadow:0 2px 10px #ff1e1e, 0 0 14px rgba(255,255,255,0.55); letter-spacing:14px; pointer-events:none; z-index:0; white-space:nowrap;">PİDE</span>' +
+                '<span style="position:relative; z-index:1; font-size:32px; font-weight:900; color:#FEA116; text-shadow:2px 3px 6px #000000; white-space:nowrap;"><i class="fa fa-utensils me-2"></i>Gaziantep Emir</span>' +
+                '</div>';
         }
-
-        // 3. Marka Başlığı (Bilgisayar: Işıklı PİDE | Telefon: Sade Gaziantep Emir Pide)
-        var marka = document.querySelector('.navbar-brand');
-        if (marka) {
-            if (window.innerWidth <= 991) {
-                marka.innerHTML = '<span style="font-size:23px; font-weight:900; color:#FEA116; text-shadow:2px 2px 4px #000;"><i class="fa fa-utensils me-2"></i>Gaziantep Emir Pide</span>';
-            } else {
-                marka.innerHTML = 
-                    '<div style="position:relative; display:inline-block; padding:4px 10px; vertical-align:middle;">' +
-                    '<span style="position:absolute; left:54%; top:52%; transform:translate(-50%,-50%); font-size:48px; font-weight:900; color:rgba(255,255,255,0.42); text-shadow:0 2px 10px #ff1e1e, 0 0 14px rgba(255,255,255,0.55); letter-spacing:14px; pointer-events:none; z-index:0; white-space:nowrap;">PİDE</span>' +
-                    '<span style="position:relative; z-index:1; font-size:32px; font-weight:900; color:#FEA116; text-shadow:2px 3px 6px #000000; white-space:nowrap;"><i class="fa fa-utensils me-2"></i>Gaziantep Emir</span>' +
-                    '</div>';
-            }
-        }
-
-        // 4. SADECE TELEFONDA: Üst menünün hemen altına kalıcı, kaybolmayan Saat/Hava/Kur şeridi ekle
-        var nav = document.querySelector('nav.navbar, .navbar');
-        if (window.innerWidth <= 991 && nav && !document.getElementById('mobil-kalici-serit')) {
-            var serit = document.createElement('div');
-            serit.id = 'mobil-kalici-serit';
-            serit.style.cssText = 'width:100%; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px; padding:6px 10px; margin-top:8px; background:#1e293b; border-top:1px solid #FEA116; border-bottom:1px solid #FEA116; font-size:12px; color:#fff;';
-            serit.innerHTML = 
-                '<span style="color:#FEA116; font-weight:bold;">🕒 <span id="m-saat">' + new Date().toLocaleTimeString('tr-TR') + '</span></span>' +
-                '<span>|</span>' +
-                '<span>🌤️ Esenler: <strong id="m-hava" style="color:#38bdf8;">8°C</strong></span>' +
-                '<span>|</span>' +
-                '<span><strong style="color:#FEA116;">$:</strong> <span id="m-usd">--</span></span>' +
-                '<span><strong style="color:#FEA116;">€:</strong> <span id="m-eur">--</span></span>' +
-                '<span><strong style="color:#ffd700;">Altın:</strong> <span id="m-altin">--</span></span>';
-            nav.appendChild(serit);
-        } else if (window.innerWidth > 991) {
-            var mSerit = document.getElementById('mobil-kalici-serit');
-            if (mSerit) mSerit.remove();
-        }
-
-        // 5. Mercimek Çorbası satırındaki çift görsel sıkışmasını temizle
-        document.querySelectorAll('h5').forEach(function(h) {
-            if (h.textContent.indexOf('Mercimek Çorbası') !== -1) {
-                var satir = h.closest('.d-flex');
-                if (satir) {
-                    satir.innerHTML = 
-                        '<img class="flex-shrink-0 img-fluid rounded" src="img/menu-1.jpg" alt="Mercimek Çorbası" style="width:80px; height:80px; object-fit:cover;">' +
-                        '<div class="w-100 d-flex flex-column text-start ps-4">' +
-                        '<h5 class="d-flex justify-content-between border-bottom pb-2"><span>Mercimek Çorbası</span><span class="text-primary">₺75</span></h5>' +
-                        '<small class="fst-italic">Nefis et suyu ile tereyağlı çorba</small>' +
-                        '</div>';
-                }
-            }
-        });
-
-        // 6. Sepet Takip WhatsApp Menüsü ve Gerçek QR Kodu
-        var wpLink = atob('aHR0cHM6Ly93YS5tZS9tZXNzYWdlL1BBQUdDRFJCTFRKRlAx');
-        var qrResim = atob('aHR0cHM6Ly9zdGF0aWMuc2VwZXR0YWtpcC5jb20vV0FBc3NldC9Ob25lLzk5NDQzYTZkLTg0MjgtNDJhNS1iZjc5LTJjODU4YmFhNTE3Mi5wbmc=');
-
-        document.querySelectorAll('a').forEach(function(a) {
-            var h = a.getAttribute('href') || '';
-            if (h.indexOf('wa.me') !== -1 || h.indexOf('sepettakip') !== -1) {
-                a.href = wpLink;
-                a.target = '_blank';
-            }
-        });
-
-        document.querySelectorAll('img').forEach(function(img) {
-            var s = img.getAttribute('src') || '';
-            var a = img.getAttribute('alt') || '';
-            if (s.indexOf('sepettakip') !== -1 || a.indexOf('QR') !== -1) {
-                img.src = qrResim;
-                img.style.cssText = 'width:140px; height:140px; border-radius:8px; background:#fff; padding:5px; cursor:pointer;';
-                img.onclick = function() { window.open(wpLink, '_blank'); };
-            }
-        });
     }
 
     setInterval(function() {
-        var s = document.getElementById('m-saat');
+        var s = document.getElementById('ms-saat');
         if (s) s.textContent = new Date().toLocaleTimeString('tr-TR');
     }, 1000);
 
     fetch(atob('aHR0cHM6Ly9hcGkub3Blbi1tZXRlby5jb20vdjEvZm9yZWNhc3Q/bGF0aXR1ZGU9NDEuMDQzJmxvbmdpdHVkZT0yOC44NzYmY3VycmVudF93ZWF0aGVyPXRydWU='))
         .then(function(r) { return r.json(); })
         .then(function(d) {
-            var h = document.getElementById('m-hava');
+            var h = document.getElementById('ms-hava');
             if (h && d && d.current_weather) h.textContent = Math.round(d.current_weather.temperature) + '°C';
         });
 
@@ -799,22 +778,54 @@ document.addEventListener("DOMContentLoaded", function() {
             if (d && d.rates && d.rates.TRY) {
                 var usd = d.rates.TRY;
                 var eur = usd / d.rates.EUR;
-                var u = document.getElementById('m-usd');
-                var e = document.getElementById('m-eur');
+                var u = document.getElementById('ms-usd');
+                var e = document.getElementById('ms-eur');
                 if (u) u.textContent = usd.toFixed(2) + '₺';
                 if (e) e.textContent = eur.toFixed(2) + '₺';
 
                 fetch(atob('aHR0cHM6Ly9hcGkuZ29sZC1hcGkuY29tL3ByaWNlL1hBVQ=='))
                     .then(function(rg) { return rg.json(); })
                     .then(function(dg) {
-                        var a = document.getElementById('m-altin');
+                        var a = document.getElementById('ms-altin');
                         if (a && dg && dg.price) a.textContent = Math.round((dg.price / 31.1035) * usd) + '₺';
                     });
             }
         });
 
-    window.addEventListener('load', function() { setTimeout(duzenle, 400); });
-    window.addEventListener('resize', duzenle);
+    document.querySelectorAll('h5').forEach(function(h) {
+        if (h.textContent.indexOf('Mercimek Çorbası') !== -1) {
+            var satir = h.closest('.d-flex');
+            if (satir) {
+                satir.innerHTML = 
+                    '<img class="flex-shrink-0 img-fluid rounded" src="img/menu-1.jpg" alt="Mercimek Çorbası" style="width:80px; height:80px; object-fit:cover;">' +
+                    '<div class="w-100 d-flex flex-column text-start ps-4">' +
+                    '<h5 class="d-flex justify-content-between border-bottom pb-2"><span>Mercimek Çorbası</span><span class="text-primary">₺75</span></h5>' +
+                    '<small class="fst-italic">Nefis et suyu ile tereyağlı çorba</small>' +
+                    '</div>';
+            }
+        }
+    });
+
+    var wpLink = atob('aHR0cHM6Ly93YS5tZS9tZXNzYWdlL1BBQUdDRFJCTFRKRlAx');
+    var qrResim = atob('aHR0cHM6Ly9zdGF0aWMuc2VwZXR0YWtpcC5jb20vV0FBc3NldC9Ob25lLzk5NDQzYTZkLTg0MjgtNDJhNS1iZjc5LTJjODU4YmFhNTE3Mi5wbmc=');
+
+    document.querySelectorAll('a').forEach(function(a) {
+        var h = a.getAttribute('href') || '';
+        if (h.indexOf('wa.me') !== -1 || h.indexOf('sepettakip') !== -1) {
+            a.href = wpLink;
+            a.target = '_blank';
+        }
+    });
+
+    document.querySelectorAll('img').forEach(function(img) {
+        var s = img.getAttribute('src') || '';
+        var a = img.getAttribute('alt') || '';
+        if (s.indexOf('sepettakip') !== -1 || a.indexOf('QR') !== -1) {
+            img.src = qrResim;
+            img.style.cssText = 'width:140px; height:140px; border-radius:8px; background:#fff; padding:5px; cursor:pointer;';
+            img.onclick = function() { window.open(wpLink, '_blank'); };
+        }
+    });
 })();
 </script>
 
