@@ -695,24 +695,37 @@ document.addEventListener("DOMContentLoaded", function() {
             });
     })();
 </script>
+
 <script>
 (function() {
     function duzelt() {
-        // 1. Sağda oluşan fazlalık sütun varsa temizle
+        // 1. Sağda varsa eski fazlalık sütunu temizle
         var fazlalik = document.getElementById('emir-sag-alan');
         if (fazlalik) fazlalik.remove();
 
-        // 2. "Gaziantep Emir" logosunu ışıklı "P İ D E" filigranıyla geri getir
-        var marka = document.querySelector('.navbar-brand');
-        if (marka) {
-            marka.innerHTML = 
-                '<div style="position:relative; display:inline-block; padding:4px 10px; vertical-align:middle;">' +
-                '<span style="position:absolute; left:54%; top:52%; transform:translate(-50%,-50%); font-size:48px; font-weight:900; color:rgba(255,255,255,0.42); text-shadow:0 2px 10px #ff1e1e, 0 0 14px rgba(255,255,255,0.55); letter-spacing:14px; pointer-events:none; z-index:0; white-space:nowrap;">PİDE</span>' +
-                '<span style="position:relative; z-index:1; font-size:32px; font-weight:900; color:#FEA116; text-shadow:2px 3px 6px #000000; white-space:nowrap;"><i class="fa fa-utensils me-2"></i>Gaziantep Emir</span>' +
-                '</div>';
+        // 2. Telefonda sağ üstteki menü açma butonunun (≡) çizgilerini görünür yap
+        var menuBtn = document.querySelector('.navbar-toggler');
+        if (menuBtn) {
+            menuBtn.style.borderColor = '#FEA116';
+            menuBtn.style.color = '#FEA116';
+            menuBtn.innerHTML = '<span class="fa fa-bars" style="color:#FEA116; font-size:20px;"></span>';
         }
 
-        // 3. Sepet Takip WhatsApp Menüsü ve Gerçek QR Kodu
+        // 3. Marka Başlığını Bilgisayar ve Telefona Özel Ayarla
+        var marka = document.querySelector('.navbar-brand');
+        if (marka) {
+            if (window.innerWidth <= 991) {
+                marka.innerHTML = '<span style="font-size:24px; font-weight:900; color:#FEA116; text-shadow:2px 2px 4px #000;"><i class="fa fa-utensils me-2"></i>Gaziantep Emir Pide</span>';
+            } else {
+                marka.innerHTML = 
+                    '<div style="position:relative; display:inline-block; padding:4px 10px; vertical-align:middle;">' +
+                    '<span style="position:absolute; left:54%; top:52%; transform:translate(-50%,-50%); font-size:48px; font-weight:900; color:rgba(255,255,255,0.42); text-shadow:0 2px 10px #ff1e1e, 0 0 14px rgba(255,255,255,0.55); letter-spacing:14px; pointer-events:none; z-index:0; white-space:nowrap;">PİDE</span>' +
+                    '<span style="position:relative; z-index:1; font-size:32px; font-weight:900; color:#FEA116; text-shadow:2px 3px 6px #000000; white-space:nowrap;"><i class="fa fa-utensils me-2"></i>Gaziantep Emir</span>' +
+                    '</div>';
+            }
+        }
+
+        // 4. Sepet Takip WhatsApp Menüsü ve Gerçek QR Kodu
         var wpLink = atob('aHR0cHM6Ly93YS5tZS9tZXNzYWdlL1BBQUdDRFJCTFRKRlAx');
         var qrResim = atob('aHR0cHM6Ly9zdGF0aWMuc2VwZXR0YWtpcC5jb20vV0FBc3NldC9Ob25lLzk5NDQzYTZkLTg0MjgtNDJhNS1iZjc5LTJjODU4YmFhNTE3Mi5wbmc=');
 
@@ -740,6 +753,6 @@ document.addEventListener("DOMContentLoaded", function() {
     } else {
         duzelt();
     }
+    window.addEventListener('resize', duzelt);
 })();
 </script>
-
