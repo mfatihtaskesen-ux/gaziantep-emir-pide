@@ -89,6 +89,30 @@
             height: 250px !important;
             object-fit: cover !important;
         }
+    @media (max-width: 991px) {
+        /* 2. Şube Rozetinin Kutudan Taşmasını Önle */
+        div[style*="dashed #FEA116"] .badge {
+            font-size: 11px !important;
+            padding: 5px 8px !important;
+            white-space: normal !important;
+            display: inline-block !important;
+            max-width: 100% !important;
+        }
+
+        /* Oyun Başlat Ekranını Ferahlat */
+        #oyun-baslat-ekrani {
+            padding: 15px !important;
+        }
+        #oyun-baslat-ekrani h4 {
+            font-size: 18px !important;
+            margin-bottom: 12px !important;
+        }
+        #oyun-baslat-ekrani button {
+            font-size: 16px !important;
+            padding: 10px 20px !important;
+        }
+    }
+
     }
 </style>
 
@@ -343,7 +367,24 @@
                         <!-- SEKME 1: ÇORBA, LAHMACUN & PİDE -->
                         <div id="tab-1" class="tab-pane fade show p-0 active">
                             <div class="row g-4">
-                                <div class="col-lg-6"><div class="d-flex align-items-center"><img class="flex-shrink-0 img-fluid rounded" src="img/menu-1.jpg" style="width:80px"><div class="w-100 d-flex flex-column text-start ps-4"><h5 class="d-flex justify-content-between border-bottom pb-2"><span>Mercimek Çorbası</span><span class="text-primary">₺75</span></h5><small class="fst-italic">Nefis et suyu ile tereyağlı çorba</small></div></div></div>
+                                <div class="col-lg-6"><div class="d-flex align-items-center"><img class="flex-shrink-0 img-fluid rounded"<div class="menu-img flex-shrink-0 d-flex align-items-center justify-content-center" style="width: 80px; height: 80px; background-color: #f4f4f6; border-radius: 8px; border: 1px solid #e5e5e5;">
+    <svg xmlns="http://w3.org" viewBox="0 0 100 100" style="width: 72px; height: 72px;">
+        <!-- Kase Dış Gölge ve Çerçeve -->
+        <circle cx="50" cy="52" r="38" fill="#e2e2e6"/>
+        <circle cx="50" cy="50" r="38" fill="#ffffff" stroke="#dcdce0" stroke-width="2"/>
+        <!-- Süzme Mercimek Çorbası -->
+        <circle cx="50" cy="50" r="31" fill="#f39c12"/>
+        <circle cx="50" cy="50" r="29" fill="#f5ab35"/>
+        <!-- Üzerinde Kırmızı Biberli Tereyağı Sosu -->
+        <path d="M35 42 Q45 34 55 43 T65 52 Q52 60 40 53 T35 42 Z" fill="#d9381e" opacity="0.85"/>
+        <circle cx="44" cy="46" r="2.5" fill="#b0220c"/>
+        <circle cx="56" cy="52" r="2" fill="#b0220c"/>
+        <circle cx="48" cy="56" r="1.8" fill="#b0220c"/>
+        <!-- Tereyağı Parıltısı -->
+        <path d="M38 38 Q48 33 58 39" fill="none" stroke="#ffeaa7" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+    </svg>
+</div>
+ style="width:80px"><div class="w-100 d-flex flex-column text-start ps-4"><h5 class="d-flex justify-content-between border-bottom pb-2"><span>Mercimek Çorbası</span><span class="text-primary">₺75</span></h5><small class="fst-italic">Nefis et suyu ile tereyağlı çorba</small></div></div></div>
                                 <div class="col-lg-6"><div class="d-flex align-items-center"><img class="flex-shrink-0 img-fluid rounded" src="img/menu-1.jpg" style="width:80px"><div class="w-100 d-flex flex-column text-start ps-4"><h5 class="d-flex justify-content-between border-bottom pb-2"><span>Lahmacun</span><span class="text-primary">₺70</span></h5><small class="fst-italic">Taş fırında çıtır Antep usulü</small></div></div></div>
                                 <div class="col-lg-6"><div class="d-flex align-items-center"><img class="flex-shrink-0 img-fluid rounded" src="img/menu-1.jpg" style="width:80px"><div class="w-100 d-flex flex-column text-start ps-4"><h5 class="d-flex justify-content-between border-bottom pb-2"><span>Özel Antep Lahmacun</span><span class="text-primary">₺100</span></h5><small class="fst-italic">Bol malzemeli sarımsaklı özel Antep harcı</small></div></div></div>
                                 <div class="col-lg-6"><div class="d-flex align-items-center"><img class="flex-shrink-0 img-fluid rounded" src="img/menu-1.jpg" style="width:80px"><div class="w-100 d-flex flex-column text-start ps-4"><h5 class="d-flex justify-content-between border-bottom pb-2"><span>Malatya Lahmacun</span><span class="text-primary">₺140</span></h5><small class="fst-italic">Özel yöresel harçlı doyurucu lahmacun</small></div></div></div>
