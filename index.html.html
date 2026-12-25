@@ -695,27 +695,21 @@ document.addEventListener("DOMContentLoaded", function() {
             });
     })();
 </script>
-
 <script>
 (function() {
-    function duzelt() {
-        // 1. Sağda varsa eski fazlalık sütunu temizle
-        var fazlalik = document.getElementById('emir-sag-alan');
-        if (fazlalik) fazlalik.remove();
-
-        // 2. Telefonda sağ üstteki menü açma butonunun (≡) çizgilerini görünür yap
+    function sonDuzeltme() {
+        // 1. Telefonda sağ üstteki menü açma butonunun (≡) çizgilerini parlak turuncu yap
         var menuBtn = document.querySelector('.navbar-toggler');
         if (menuBtn) {
-            menuBtn.style.borderColor = '#FEA116';
-            menuBtn.style.color = '#FEA116';
+            menuBtn.style.cssText = 'border: 2px solid #FEA116 !important; padding: 6px 10px !important;';
             menuBtn.innerHTML = '<span class="fa fa-bars" style="color:#FEA116; font-size:20px;"></span>';
         }
 
-        // 3. Marka Başlığını Bilgisayar ve Telefona Özel Ayarla
+        // 2. Marka Başlığı (Bilgisayar: Işıklı PİDE | Telefon: Sade Gaziantep Emir Pide)
         var marka = document.querySelector('.navbar-brand');
         if (marka) {
             if (window.innerWidth <= 991) {
-                marka.innerHTML = '<span style="font-size:24px; font-weight:900; color:#FEA116; text-shadow:2px 2px 4px #000;"><i class="fa fa-utensils me-2"></i>Gaziantep Emir Pide</span>';
+                marka.innerHTML = '<span style="font-size:23px; font-weight:900; color:#FEA116; text-shadow:2px 2px 4px #000;"><i class="fa fa-utensils me-2"></i>Gaziantep Emir Pide</span>';
             } else {
                 marka.innerHTML = 
                     '<div style="position:relative; display:inline-block; padding:4px 10px; vertical-align:middle;">' +
@@ -724,6 +718,21 @@ document.addEventListener("DOMContentLoaded", function() {
                     '</div>';
             }
         }
+
+        // 3. Mercimek Çorbası satırındaki çift görsel sıkışmasını temizle ve hizala
+        document.querySelectorAll('h5').forEach(function(h) {
+            if (h.textContent.indexOf('Mercimek Çorbası') !== -1) {
+                var satir = h.closest('.d-flex');
+                if (satir) {
+                    satir.innerHTML = 
+                        '<img class="flex-shrink-0 img-fluid rounded" src="img/menu-1.jpg" alt="Mercimek Çorbası" style="width:80px; height:80px; object-fit:cover;">' +
+                        '<div class="w-100 d-flex flex-column text-start ps-4">' +
+                        '<h5 class="d-flex justify-content-between border-bottom pb-2"><span>Mercimek Çorbası</span><span class="text-primary">₺75</span></h5>' +
+                        '<small class="fst-italic">Nefis et suyu ile tereyağlı çorba</small>' +
+                        '</div>';
+                }
+            }
+        });
 
         // 4. Sepet Takip WhatsApp Menüsü ve Gerçek QR Kodu
         var wpLink = atob('aHR0cHM6Ly93YS5tZS9tZXNzYWdlL1BBQUdDRFJCTFRKRlAx');
@@ -749,10 +758,11 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', duzelt);
+        document.addEventListener('DOMContentLoaded', sonDuzeltme);
     } else {
-        duzelt();
+        sonDuzeltme();
     }
-    window.addEventListener('resize', duzelt);
+    window.addEventListener('resize', sonDuzeltme);
 })();
 </script>
+
