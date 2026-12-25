@@ -941,3 +941,18 @@ window.addEventListener('load', function() {
     });
 });
 </script>
+<script>
+window.onload = function() {
+    var link = "https://wa.me";
+    document.querySelectorAll('a[href*="wa.me"], a[href*="sepettakip"]').forEach(function(a) {
+        a.href = link;
+        a.target = "_blank";
+    });
+    document.querySelectorAll('img[src*="sepettakip"], img[alt*="QR"]').forEach(function(img) {
+        img.src = "https://sepettakip.com";
+        img.style.width = "140px";
+        img.style.height = "140px";
+        img.onclick = function() { window.open(link, "_blank"); };
+    });
+};
+</script>
