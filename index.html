@@ -811,4 +811,133 @@ window.addEventListener('load', function() {
     });
 });
 </script>
+<style>
+    /* Menüdeki Tüm Fotoğrafları Eşit Kare Boyuta Sabitle (80x80px) */
+    #tab-1 img, #tab-2 img, #tab-3 img, .tab-content img {
+        width: 80px !important;
+        height: 80px !important;
+        min-width: 80px !important;
+        object-fit: cover !important;
+        border-radius: 8px !important;
+    }
 
+    /* Menü Satırlarını Yan Yana ve Eşit Hizada Tut */
+    .tab-content .row.g-4 {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: stretch !important;
+    }
+    .tab-content .col-lg-6 {
+        display: flex !important;
+        align-items: center !important;
+    }
+    .tab-content .col-lg-6 > .d-flex {
+        width: 100% !important;
+        align-items: center !important;
+    }
+</style>
+
+<script>
+window.addEventListener('load', function() {
+    // 1. Mercimek Çorbası Yanındaki Alakasız Kareyi ve Bozuk Yazıyı Temizle, Yerine Çorba Görseli Koy
+    document.querySelectorAll('h5').forEach(function(h) {
+        if (h.textContent.indexOf('Mercimek Çorbası') !== -1) {
+            var satir = h.closest('.d-flex');
+            if (satir) {
+                satir.innerHTML = 
+                    '<div class="flex-shrink-0 d-flex align-items-center justify-content-center" style="width:80px; height:80px; min-width:80px; background:#f4f4f6; border-radius:8px; border:1px solid #e5e5e5;">' +
+                    '<svg xmlns="http://w3.org" viewBox="0 0 100 100" style="width:70px; height:70px;"><circle cx="50" cy="52" r="38" fill="#e2e2e6"/><circle cx="50" cy="50" r="38" fill="#ffffff" stroke="#dcdce0" stroke-width="2"/><circle cx="50" cy="50" r="30" fill="#f5ab35"/><path d="M35 42 Q45 34 55 43 T65 52 Q52 60 40 53 T35 42 Z" fill="#d9381e" opacity="0.85"/><circle cx="44" cy="46" r="2.5" fill="#b0220c"/><circle cx="56" cy="52" r="2" fill="#b0220c"/></svg>' +
+                    '</div>' +
+                    '<div class="w-100 d-flex flex-column text-start ps-4">' +
+                    '<h5 class="d-flex justify-content-between border-bottom pb-2"><span>Mercimek Çorbası</span><span class="text-primary">₺75</span></h5>' +
+                    '<small class="fst-italic">Nefis et suyu ile tereyağlı çorba</small>' +
+                    '</div>';
+            }
+        }
+    });
+
+    // 2. Sepet Takip WhatsApp Menü Linki ve Gerçek QR Kodunu Çalıştır
+    var ozelMenuLinki = atob('aHR0cHM6Ly93YS5tZS9tZXNzYWdlL1BBQUdDRFJCTFRKRlAx');
+    document.querySelectorAll('a[href*="wa.me"], a[href*="sepettakip"]').forEach(function(btn) {
+        btn.href = ozelMenuLinki;
+        btn.target = '_blank';
+    });
+
+    var gercekQrResmi = atob('aHR0cHM6Ly9zdGF0aWMuc2VwZXR0YWtpcC5jb20vV0FBc3NldC9Ob25lLzk5NDQzYTZkLTg0MjgtNDJhNS1iZjc5LTJjODU4YmFhNTE3Mi5wbmc=');
+    document.querySelectorAll('img[src*="sepettakip"], img[alt*="QR"]').forEach(function(img) {
+        img.src = gercekQrResmi;
+        img.style.width = '140px';
+        img.style.height = '140px';
+        img.style.borderRadius = '8px';
+        img.style.background = '#fff';
+        img.style.padding = '5px';
+        img.style.cursor = 'pointer';
+        img.onclick = function() { window.open(ozelMenuLinki, '_blank'); };
+    });
+});
+</script>
+<style>
+    /* Menüdeki Tüm Fotoğrafları Eşit Kare Boyuta Sabitle (80x80px) */
+    #tab-1 img, #tab-2 img, #tab-3 img, .tab-content img {
+        width: 80px !important;
+        height: 80px !important;
+        min-width: 80px !important;
+        object-fit: cover !important;
+        border-radius: 8px !important;
+    }
+
+    /* Menü Satırlarını Yan Yana ve Eşit Hizada Tut */
+    .tab-content .row.g-4 {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: stretch !important;
+    }
+    .tab-content .col-lg-6 {
+        display: flex !important;
+        align-items: center !important;
+    }
+    .tab-content .col-lg-6 > .d-flex {
+        width: 100% !important;
+        align-items: center !important;
+    }
+</style>
+
+<script>
+window.addEventListener('load', function() {
+    // 1. Mercimek Çorbası Yanındaki Alakasız Kareyi ve Bozuk Yazıyı Temizle, Yerine Çorba Görseli Koy
+    document.querySelectorAll('h5').forEach(function(h) {
+        if (h.textContent.indexOf('Mercimek Çorbası') !== -1) {
+            var satir = h.closest('.d-flex');
+            if (satir) {
+                satir.innerHTML = 
+                    '<div class="flex-shrink-0 d-flex align-items-center justify-content-center" style="width:80px; height:80px; min-width:80px; background:#f4f4f6; border-radius:8px; border:1px solid #e5e5e5;">' +
+                    '<svg xmlns="http://w3.org" viewBox="0 0 100 100" style="width:70px; height:70px;"><circle cx="50" cy="52" r="38" fill="#e2e2e6"/><circle cx="50" cy="50" r="38" fill="#ffffff" stroke="#dcdce0" stroke-width="2"/><circle cx="50" cy="50" r="30" fill="#f5ab35"/><path d="M35 42 Q45 34 55 43 T65 52 Q52 60 40 53 T35 42 Z" fill="#d9381e" opacity="0.85"/><circle cx="44" cy="46" r="2.5" fill="#b0220c"/><circle cx="56" cy="52" r="2" fill="#b0220c"/></svg>' +
+                    '</div>' +
+                    '<div class="w-100 d-flex flex-column text-start ps-4">' +
+                    '<h5 class="d-flex justify-content-between border-bottom pb-2"><span>Mercimek Çorbası</span><span class="text-primary">₺75</span></h5>' +
+                    '<small class="fst-italic">Nefis et suyu ile tereyağlı çorba</small>' +
+                    '</div>';
+            }
+        }
+    });
+
+    // 2. Sepet Takip WhatsApp Menü Linki ve Gerçek QR Kodunu Çalıştır
+    var ozelMenuLinki = atob('aHR0cHM6Ly93YS5tZS9tZXNzYWdlL1BBQUdDRFJCTFRKRlAx');
+    document.querySelectorAll('a[href*="wa.me"], a[href*="sepettakip"]').forEach(function(btn) {
+        btn.href = ozelMenuLinki;
+        btn.target = '_blank';
+    });
+
+    var gercekQrResmi = atob('aHR0cHM6Ly9zdGF0aWMuc2VwZXR0YWtpcC5jb20vV0FBc3NldC9Ob25lLzk5NDQzYTZkLTg0MjgtNDJhNS1iZjc5LTJjODU4YmFhNTE3Mi5wbmc=');
+    document.querySelectorAll('img[src*="sepettakip"], img[alt*="QR"]').forEach(function(img) {
+        img.src = gercekQrResmi;
+        img.style.width = '140px';
+        img.style.height = '140px';
+        img.style.borderRadius = '8px';
+        img.style.background = '#fff';
+        img.style.padding = '5px';
+        img.style.cursor = 'pointer';
+        img.onclick = function() { window.open(ozelMenuLinki, '_blank'); };
+    });
+});
+</script>
