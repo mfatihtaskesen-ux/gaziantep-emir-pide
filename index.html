@@ -9,6 +9,40 @@
     <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
     <link href="css/bootstrap.min.css" rel="stylesheet">
     <link href="css/style.css" rel="stylesheet">
+<style>
+    html, body {
+        max-width: 100%;
+        overflow-x: hidden !important;
+    }
+
+    @media (max-width: 991px) {
+        /* Üstteki Saat, Hava Durumu ve Kur Kutusunu Telefona Sığdır */
+        .navbar div[style*="emir-saat"],
+        .navbar > div > div[style*="1e293b"] {
+            flex-wrap: wrap !important;
+            white-space: normal !important;
+            justify-content: center !important;
+            margin: 10px 0 !important;
+            padding: 8px 10px !important;
+            font-size: 12px !important;
+            gap: 8px !important;
+            width: 100% !important;
+        }
+
+        /* 1.5cm ve 2cm Dev Başlıkları Telefon Ekranına Orantıla */
+        h1[style*="d90429"],
+        h2[style*="1.5cm"] {
+            font-size: 24px !important;
+            line-height: 1.3 !important;
+            word-wrap: break-word !important;
+        }
+
+        /* Sağdaki Lezzet Sofrası Resmini Telefona Göre Ayarla */
+        img[src*="lezzet-sofrasi"] {
+            height: 260px !important;
+        }
+    }
+</style>
 </head>
 <body>
     <div class="container-xxl bg-white p-0">
