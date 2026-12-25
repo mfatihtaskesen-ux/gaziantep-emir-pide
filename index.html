@@ -16,6 +16,40 @@
     }
 
     @media (max-width: 991px) {
+        /* Migros ve Trendyol Kutularını Telefonda Genişlet ve Renklendir */
+        div[style*="dashed #FEA116"] {
+            padding: 15px 10px !important;
+            margin-left: -5px !important;
+            margin-right: -5px !important;
+            width: calc(100% + 10px) !important;
+        }
+
+        div[style*="dashed #FEA116"] .p-3,
+        div[style*="dashed #FEA116"] .p-4 {
+            padding: 12px 10px !important;
+        }
+
+        div[style*="dashed #FEA116"] a[href*="migros"] {
+            background-color: #ff6000 !important;
+            color: #ffffff !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            padding: 10px !important;
+            border-radius: 6px !important;
+            margin-bottom: 6px !important;
+        }
+
+        div[style*="dashed #FEA116"] a[href*="tgoyemek"] {
+            background-color: #f27a1a !important;
+            color: #ffffff !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            padding: 10px !important;
+            border-radius: 6px !important;
+        }
+
         /* 1. Üstteki Saat, Hava Durumu ve Kur Kutusunu Telefonda Alt Satıra İndirerek Tam Sığdır */
         nav div[style*="1e293b"],
         .navbar div[style*="1e293b"] {
