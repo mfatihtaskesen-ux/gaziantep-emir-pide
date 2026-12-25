@@ -1070,7 +1070,6 @@ window.addEventListener('load', function() {
 
 <script>
 window.addEventListener('load', function() {
-    // 1. Üstteki çift duran boş saat kutularını temizle ve tek çalışan saat/kur kutusu ekle
     document.querySelectorAll('nav div, .navbar div').forEach(function(el) {
         if (el.textContent.indexOf('Esenler:') !== -1 || el.textContent.indexOf('--:--:--') !== -1) {
             el.remove();
@@ -1126,7 +1125,6 @@ window.addEventListener('load', function() {
             }
         });
 
-    // 2. Menüdeki alakasız kareyi ve bozuk yazıyı temizle, Mercimek Çorbasını düzelt
     document.querySelectorAll('h5').forEach(function(h) {
         if (h.textContent.indexOf('Mercimek Çorbası') !== -1) {
             var satir = h.closest('.d-flex');
@@ -1141,7 +1139,6 @@ window.addEventListener('load', function() {
         }
     });
 
-    // 3. Sepet Takip WhatsApp menüsü ve gerçek QR kodunu çalıştır
     var wpLink = atob('aHR0cHM6Ly93YS5tZS9tZXNzYWdlL1BBQUdDRFJCTFRKRlAx');
     var qrResim = atob('aHR0cHM6Ly9zdGF0aWMuc2VwZXR0YWtpcC5jb20vV0FBc3NldC9Ob25lLzk5NDQzYTZkLTg0MjgtNDJhNS1iZjc5LTJjODU4YmFhNTE3Mi5wbmc=');
 
@@ -1164,3 +1161,5 @@ window.addEventListener('load', function() {
     });
 });
 </script>
+</body>
+</html>
