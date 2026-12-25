@@ -4,58 +4,157 @@
     <meta charset="utf-8">
     <title>Gaziantep Emir Pide Lahmacun Kebap Tantuni Salonu | Esenler</title>
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Gaziantep Emir Pide, Esenler Lahmacun, Esenler Pide, Kebap, Tantuni, Toplu Sipariş" name="keywords">
+    <meta content="Gaziantep Emir Pide Lahmacun Kebap Tantuni Salonu - Esenler. Ev ve işyerlerine hızlı paket servis." name="description">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
     <link href="https://googleapis.com" rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
     <link href="https://cloudflare.com" rel="stylesheet">
     <link href="https://jsdelivr.net" rel="stylesheet">
-    <style>
-        :root { --primary: #FEA116; --dark: #0F172B; --bordo: #9e0b0f; }
-        html, body { max-width: 100vw; overflow-x: hidden; font-family: 'Heebo', sans-serif; background-color: #fff; }
-        h1, h2, h3, h4, h5, .ff-secondary { font-family: 'Nunito', sans-serif; font-weight: 800; }
-        .text-primary { color: var(--primary) !important; }
-        .bg-primary { background-color: var(--primary) !important; }
-        .bg-dark { background-color: var(--dark) !important; }
-        .btn-primary { background-color: var(--primary); border-color: var(--primary); color: #0F172B; font-weight: 700; }
-        .btn-primary:hover { background-color: #e58e0c; border-color: #e58e0c; color: #fff; }
 
-        /* Üst Menü Düzeni */
-        .navbar-dark { background-color: var(--dark) !important; border-bottom: 2px solid var(--primary); }
-        .nav-link { color: #fff !important; font-weight: 600; text-transform: uppercase; font-size: 14px; padding: 10px 14px !important; }
-        .nav-link:hover, .nav-link.active { color: var(--primary) !important; }
+    <!-- Bootstrap & Template Stylesheet -->
+    <link href="https://jsdelivr.net" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+
+    <style>
+        html, body {
+            max-width: 100vw;
+            overflow-x: hidden;
+            background-color: #ffffff;
+        }
+        .text-primary { color: #FEA116 !important; }
+        .bg-primary { background-color: #FEA116 !important; }
+        .btn-primary { background-color: #FEA116 !important; border-color: #FEA116 !important; color: #0F172B !important; font-weight: 700; }
+        .btn-primary:hover { background-color: #e58e0c !important; }
+        .bg-dark-emir { background-color: #0F172B !important; }
 
         /* Hero Bölümü */
         .hero-header {
-            background: linear-gradient(rgba(15, 23, 43, 0.88), rgba(15, 23, 43, 0.92)), url('img/bg-hero.jpg') center center/cover no-repeat;
-            padding: 60px 0;
+            background: linear-gradient(rgba(15, 23, 43, 0.90), rgba(15, 23, 43, 0.90)), url('img/bg-hero.jpg');
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-size: cover;
         }
-        .hero-header img { animation: imgRotate 50s linear infinite; }
-        @keyframes imgRotate { 100% { transform: rotate(360deg); } }
+        .hero-header img {
+            animation: imgRotate 50s linear infinite;
+        }
+        @keyframes imgRotate {
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Marka Logosu (PC ve Mobil Ayrı) */
+        .logo-pc {
+            position: relative;
+            display: inline-block;
+            padding: 6px 12px;
+            vertical-align: middle;
+        }
+        .logo-pc .arka-yazi {
+            position: absolute;
+            left: 54%;
+            top: 52%;
+            transform: translate(-50%, -50%);
+            font-size: 50px;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.42);
+            text-shadow: 0 2px 10px #ff1e1e, 0 0 14px rgba(255, 255, 255, 0.55);
+            letter-spacing: 16px;
+            pointer-events: none;
+            z-index: 0;
+            white-space: nowrap;
+        }
+        .logo-pc .on-yazi {
+            position: relative;
+            z-index: 1;
+            font-size: 34px;
+            font-weight: 900;
+            color: #FEA116;
+            text-shadow: 2px 3px 6px #000000;
+            white-space: nowrap;
+        }
+        .logo-mobil {
+            display: none;
+            font-size: 24px;
+            font-weight: 900;
+            color: #FEA116;
+            text-shadow: 2px 2px 4px #000000;
+        }
+
+        /* Canlı Bilgi Kutusu */
+        .canli-bilgi-kutusu {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 7px 14px;
+            border-radius: 8px;
+            background: #1e293b;
+            border: 2px solid #FEA116;
+            font-size: 13px;
+            color: #ffffff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
 
         /* Menü Görselleri */
-        .menu-img { width: 80px; height: 80px; object-fit: cover; border-radius: 8px; }
+        .menu-img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
 
-        /* Mobil Uyumluluk */
+        /* Ekip Kartları */
+        .team-item {
+            box-shadow: 0 0 45px rgba(0, 0, 0, 0.08);
+            transition: 0.4s;
+        }
+        .team-item:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Mobil Uyum Kuralları */
         @media (max-width: 991px) {
-            #ust-bilgi-kutusu { width: 100%; margin: 8px 0 !important; font-size: 12px !important; padding: 6px 8px !important; }
-            .kampanya-kutu { flex-direction: column !important; text-align: center !important; }
-            .dev-baslik { font-size: 24px !important; }
-            .lezzet-img { height: 250px !important; }
+            .logo-pc { display: none !important; }
+            .logo-mobil { display: inline-block !important; }
+            .canli-bilgi-kutusu {
+                width: 100%;
+                margin: 10px 0;
+                font-size: 12px;
+                gap: 6px;
+                padding: 8px;
+            }
+            .kampanya-flex {
+                flex-direction: column !important;
+                text-align: center !important;
+            }
+            .dev-baslik {
+                font-size: 24px !important;
+                line-height: 1.3 !important;
+            }
+            .lezzet-resim {
+                height: 250px !important;
+            }
+            .emir-lezzet-yazi {
+                font-size: 26px !important;
+            }
         }
     </style>
 </head>
-<body>
 
-    <!-- ÜST MENÜ (NAVBAR) -->
-    <nav class="navbar navbar-expand-lg navbar-dark sticky-top px-3 px-lg-5 py-2">
+<body>
+    <!-- Üst Menü (Navbar) -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark-emir px-3 px-lg-5 py-3 sticky-top shadow">
         <a href="index.html" class="navbar-brand p-0">
-            <!-- PC Logo -->
-            <div class="d-none d-lg-inline-block" style="position:relative; padding:6px 12px; vertical-align:middle;">
-                <span style="position:absolute; left:54%; top:52%; transform:translate(-50%,-50%); font-size:50px; font-weight:900; color:rgba(255,255,255,0.42); text-shadow:0 2px 10px #ff1e1e, 0 0 14px rgba(255,255,255,0.55); letter-spacing:16px; pointer-events:none; z-index:0; white-space:nowrap;">PİDE</span>
-                <span style="position:relative; z-index:1; font-size:34px; font-weight:900; color:#FEA116; text-shadow:2px 3px 6px #000000; white-space:nowrap;"><i class="fa fa-utensils me-2"></i>Gaziantep Emir</span>
+            <div class="logo-pc">
+                <span class="arka-yazi">PİDE</span>
+                <span class="on-yazi"><i class="fa fa-utensils me-2"></i>Gaziantep Emir</span>
             </div>
-            <!-- Telefon Logo -->
-            <span class="d-inline-block d-lg-none" style="font-size: 23px; font-weight: 900; color: #FEA116; text-shadow: 2px 2px 4px #000;">
-                <i class="fa fa-utensils me-2"></i>Gaziantep Emir Pide
-            </span>
+            <span class="logo-mobil"><i class="fa fa-utensils me-2"></i>Gaziantep Emir Pide</span>
         </a>
 
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
@@ -63,50 +162,52 @@
         </button>
 
         <div class="collapse navbar-collapse" id="navbarCollapse">
-            <!-- Tekil Canlı Bilgi Kutusu -->
-            <div id="ust-bilgi-kutusu" class="d-flex flex-wrap align-items-center justify-content-center gap-2 px-3 py-1 rounded mx-auto my-2 my-lg-0" style="background:#1e293b; border:1.5px solid #FEA116; font-size:13px; color:#fff;">
+            <!-- Tek ve Çalışan Canlı Saat, Esenler Hava Durumu ve Kur Kutusu -->
+            <div class="canli-bilgi-kutusu mx-auto my-2 my-lg-0">
                 <span style="color:#FEA116; font-weight:bold;">🕒 <span id="emir-saat">--:--:--</span></span>
-                <span class="text-secondary">|</span>
+                <span style="color:#64748b;">|</span>
                 <span>🌤️ Esenler: <strong id="emir-hava" style="color:#38bdf8;">--°C</strong></span>
-                <span class="text-secondary">|</span>
+                <span style="color:#64748b;">|</span>
                 <span><strong style="color:#FEA116;">DOLAR:</strong> <span id="emir-usd">--</span></span>
-                <span class="text-secondary">|</span>
+                <span style="color:#64748b;">|</span>
                 <span><strong style="color:#FEA116;">EURO:</strong> <span id="emir-eur">--</span></span>
-                <span class="text-secondary">|</span>
+                <span style="color:#64748b;">|</span>
                 <span><strong style="color:#ffd700;">ALTIN:</strong> <span id="emir-altin">--</span></span>
-                <span class="text-secondary">|</span>
+                <span style="color:#64748b;">|</span>
                 <span><strong style="color:#4ade80;">BIST100:</strong> 11.250</span>
             </div>
 
-            <div class="navbar-nav ms-auto py-0 pe-lg-3 align-items-lg-center">
+            <div class="navbar-nav ms-auto py-0 pe-lg-3">
                 <a href="#anasayfa" class="nav-item nav-link active">Ana Sayfa</a>
                 <a href="#hakkimizda" class="nav-item nav-link">Hakkımızda</a>
                 <a href="#menu" class="nav-item nav-link">Menü</a>
                 <a href="#ekibimiz" class="nav-item nav-link">Ekibimiz</a>
                 <a href="#iletisim" class="nav-item nav-link">İletişim</a>
-                <a href="https://wa.me" target="_blank" class="btn btn-primary py-2 px-3 ms-lg-2 mt-2 mt-lg-0">Sipariş Ver</a>
             </div>
+            <a href="https://wa.me" target="_blank" class="btn btn-primary py-2 px-4 sepet-wp-link">SİPARİŞ VER</a>
         </div>
     </nav>
 
-    <!-- HERO BÖLÜMÜ -->
-    <div id="anasayfa" class="container-fluid hero-header mb-5">
-        <div class="container">
+    <!-- Giriş (Hero) Alanı -->
+    <div id="anasayfa" class="container-fluid py-5 bg-dark-emir hero-header mb-5">
+        <div class="container my-4 py-4">
             <div class="row align-items-center g-5">
                 <div class="col-lg-6 text-center text-lg-start">
                     <!-- %20 Nakit İade Kampanya Şeridi -->
                     <div class="mb-4 p-3 rounded-3 shadow-lg" style="background: linear-gradient(90deg, #9e0b0f 0%, #d90429 100%); border: 2px solid #FEA116;">
-                        <div class="d-flex align-items-center gap-3 kampanya-kutu">
+                        <div class="d-flex align-items-center gap-3 kampanya-flex">
                             <span class="badge bg-warning text-dark fw-bolder px-3 py-2 fs-6 shadow-sm" style="flex-shrink: 0;">%20 NAKİT İADE</span>
-                            <p class="mb-0 text-white fw-bold" style="font-size: 15px; line-height: 1.4;">
+                            <p class="mb-0 text-white fw-bold" style="font-size: 16px; line-height: 1.4;">
                                 🎉 Web sitemizin açılışına özel, sitemizden sipariş verenlere <span style="color: #ffc107; text-decoration: underline;">%20 NAKİT İADESİ!</span>
                             </p>
                         </div>
                     </div>
 
-                    <h1 class="display-4 text-white mb-3">Geleneksel Gaziantep Mutfağı</h1>
-                    <p class="text-white mb-4 pb-2">Ev ve işyerlerine hızlı paket servisimiz vardır. Etlerimizi kendimiz işlemekteyiz, ürünlerimiz analize açıktır. Taş fırın ustalığıyla pişirilen enfes pide, lahmacun, kebap, tantuni, nefis et sulu mercimek çorbası ve yeni fast food çeşitlerimizi deneyin.</p>
-                    <a href="https://wa.me" target="_blank" class="btn btn-primary py-3 px-5">WhatsApp Menü &amp; Sipariş Ver</a>
+                    <h1 class="display-3 text-white fw-bold mb-3">Geleneksel Gaziantep Mutfağı</h1>
+                    <p class="text-white mb-4 pb-2" style="font-size: 17px;">
+                        Ev ve işyerlerine hızlı paket servisimiz vardır. Etlerimizi kendimiz işlemekteyiz, ürünlerimiz analize açıktır. Taş fırın ustalığıyla pişirilen enfes pide, lahmacun, kebap, tantuni, nefis et sulu mercimek çorbası ve yeni fast food çeşitlerimizi deneyin.
+                    </p>
+                    <a href="https://wa.me" target="_blank" class="btn btn-primary py-3 px-5 sepet-wp-link">WHATSAPP MENÜ &amp; SİPARİŞ VER</a>
                 </div>
                 <div class="col-lg-6 text-center text-lg-end overflow-hidden">
                     <img class="img-fluid" src="img/hero.png" alt="Gaziantep Emir">
@@ -115,35 +216,8 @@
         </div>
     </div>
 
-    <!-- KALİTE SLOGANI & TOPLU SİPARİŞ -->
-    <div class="container-xxl py-3">
-        <div class="container text-center">
-            <div class="p-4 rounded-3 shadow-sm mb-4" style="background-color: #fff8e7; border-left: 5px solid #9e0b0f;">
-                <h3 style="color: #9e0b0f;">“Biz ucuz satmıyoruz, onlar pahalı satıyor!”</h3>
-                <p class="text-muted mb-0">Etlerimizi kendimiz işliyor, gerçek kaliteyi aracısız ve en doğru fiyatla sofranıza getiriyoruz.</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- HAKKIMIZDA & LEZZET SOFRASI -->
-    <div id="hakkimizda" class="container-xxl py-4">
+    <!-- Kalite Vurgusu & Toplu Sipariş Alanı -->
+    <div class="container-xxl py-4">
         <div class="container">
-            <div class="row g-5 align-items-center">
-                <div class="col-lg-6">
-                    <div class="row g-3">
-                        <div class="col-6 text-start"><img class="img-fluid rounded w-100" src="img/about-1.jpg" alt=""></div>
-                        <div class="col-6 text-start"><img class="img-fluid rounded w-75" src="img/about-2.jpg" style="margin-top: 25%;" alt=""></div>
-                        <div class="col-6 text-end"><img class="img-fluid rounded w-75" src="img/about-3.jpg" alt=""></div>
-                        <div class="col-6 text-end"><img class="img-fluid rounded w-100" src="img/about-4.jpg" alt=""></div>
-                    </div>
-                    <div class="mt-4 p-3 rounded-3 text-center" style="background-color: #0F172B; color: #fff; border: 2px solid #FEA116;">
-                        <span class="badge bg-warning text-dark fw-bold mb-2">DÜĞÜN • NİŞAN • SÜNNET • MEVLİD</span>
-                        <h5 class="text-white mb-2">Toplu Siparişleriniz İçin Lütfen Fiyat Alınız</h5>
-                        <p class="small text-light mb-3">Lahmacun malzemeleriniz itina ile hazırlanıp adresinize teslim edilir; siz isteyin biz yapalım.</p>
-                        <a href="https://wa.me" target="_blank" class="btn btn-primary btn-sm px-4 py-2">WhatsApp'tan Hemen Fiyat Alın</a>
-                    </div>
-                </div>
-
-                <div class="col-lg-6">
-                    <h5 class="text-primary text-uppercase">Hakkımızda</h5>
-                    <h2 class="mb-3">Gaziantep Emir Pide</h2>
+            <div class="text-center mb-4 p-4 rounded-3 shadow-sm" style="background-color: #fff8e7; border-left: 5px solid #FEA116;">
+                <h3 class="mb-2" style="color: #0F172B; font-weight: 800;">“Biz ucuz satmıyoruz, onlar pahalı satıyor!”</h3>
