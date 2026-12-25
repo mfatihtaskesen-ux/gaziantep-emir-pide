@@ -698,15 +698,11 @@ document.addEventListener("DOMContentLoaded", function() {
 <script>
 (function() {
     function tamamla() {
-        // 1. Üstteki çift duran boş saat kutularının ikisini de kaldır, yerine tek ve çalışan kutuyu koy
-        document.querySelectorAll('nav div, .navbar div').forEach(function(el) {
-            if (el.textContent.indexOf('Esenler:') !== -1 || el.textContent.indexOf('--:--:--') !== -1) {
-                el.remove();
-            }
-        });
+        var nav = document.querySelector('nav.navbar, .navbar');
+        if (!nav) return;
 
-        // 2. Marka Başlığı (Telefonda sade "Gaziantep Emir Pide", Bilgisayarda ortada beyaz-kırmızı ışıklı "P İ D E")
-        var marka = document.querySelector('.navbar-brand, nav a');
+        // 1. Marka Başlığını Koru (PC: Işıklı PİDE | Mobil: Sade Gaziantep Emir Pide)
+        var marka = nav.querySelector('.navbar-brand, a');
         if (marka) {
             if (window.innerWidth <= 991) {
                 marka.innerHTML = '<span style="font-size:24px; font-weight:900; color:#FEA116; text-shadow:2px 2px 4px #000;"><i class="fa fa-utensils me-2"></i>Gaziantep Emir Pide</span>';
@@ -719,25 +715,36 @@ document.addEventListener("DOMContentLoaded", function() {
             }
         }
 
-        // 3. Tek ve Çalışan Saat, Esenler Hava Durumu ve Kur Kutusunu Ekle
-        var menu = document.querySelector('.navbar-nav, nav ul');
-        if (menu && !document.getElementById('emir-bilgi-tek')) {
-            var kutu = document.createElement('div');
-            kutu.id = 'emir-bilgi-tek';
-            kutu.style.cssText = 'display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px; padding:6px 12px; border-radius:6px; margin:6px auto; background:#1e293b; border:1px solid #FEA116; font-size:12px; color:#fff;';
-            kutu.innerHTML = 
-                '<span style="color:#FEA116; font-weight:bold;">🕒 <span id="t-saat">--:--:--</span></span>' +
-                '<span>|</span>' +
-                '<span>🌤️ Esenler: <strong id="t-hava" style="color:#38bdf8;">--°C</strong></span>' +
-                '<span>|</span>' +
-                '<span><strong style="color:#FEA116;">DOLAR:</strong> <span id="t-usd">--</span></span>' +
-                '<span>|</span>' +
-                '<span><strong style="color:#FEA116;">EURO:</strong> <span id="t-eur">--</span></span>' +
-                '<span>|</span>' +
-                '<span><strong style="color:#ffd700;">ALTIN:</strong> <span id="t-altin">--</span></span>';
-            menu.parentNode.insertBefore(kutu, menu);
+        // 2. Kaybolan Menü Linklerini ve Saat/Kur Kutusunu Geri Getir
+        var sagAlan = document.getElementById('emir-sag-alan');
+        if (!sagAlan) {
+            sagAlan = document.createElement('div');
+            sagAlan.id = 'emir-sag-alan';
+            sagAlan.style.cssText = 'display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:14px; margin-left:auto;';
+            sagAlan.innerHTML = 
+                '<div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:6px 12px; border-radius:6px; background:#1e293b; border:1px solid #FEA116; font-size:12px; color:#fff;">' +
+                    '<span style="color:#FEA116; font-weight:bold;">🕒 <span id="t-saat">--:--:--</span></span>' +
+                    '<span>|</span>' +
+                    '<span>🌤️ Esenler: <strong id="t-hava" style="color:#38bdf8;">--°C</strong></span>' +
+                    '<span>|</span>' +
+                    '<span><strong style="color:#FEA116;">DOLAR:</strong> <span id="t-usd">--</span></span>' +
+                    '<span>|</span>' +
+                    '<span><strong style="color:#FEA116;">EURO:</strong> <span id="t-eur">--</span></span>' +
+                    '<span>|</span>' +
+                    '<span><strong style="color:#ffd700;">ALTIN:</strong> <span id="t-altin">--</span></span>' +
+                '</div>' +
+                '<div style="display:flex; flex-wrap:wrap; align-items:center; gap:16px; font-weight:600; font-size:15px;">' +
+                    '<a href="#" style="color:#FEA116; text-decoration:none;">Ana Sayfa</a>' +
+                    '<a href="#hakkimizda" style="color:#fff; text-decoration:none;">Hakkımızda</a>' +
+                    '<a href="#menu" style="color:#fff; text-decoration:none;">Menü</a>' +
+                    '<a href="#ekibimiz" style="color:#fff; text-decoration:none;">Ekibimiz</a>' +
+                    '<a href="#iletisim" style="color:#fff; text-decoration:none;">İletişim</a>' +
+                    '<a href="' + atob('aHR0cHM6Ly93YS5tZS9tZXNzYWdlL1BBQUdDRFJCTFRKRlAx') + '" target="_blank" class="btn btn-primary py-2 px-3 fw-bold">Sipariş Ver</a>' +
+                '</div>';
+            nav.appendChild(sagAlan);
         }
 
+        // 3. Canlı Verileri Çalıştır
         setInterval(function() {
             var s = document.getElementById('t-saat');
             if (s) s.textContent = new Date().toLocaleTimeString('tr-TR');
@@ -770,7 +777,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 }
             });
 
-        // 4. Tüm WhatsApp butonlarını ve QR kodunu Sepet Takip menünüze bağla
+        // 4. Sepet Takip WhatsApp Menüsü ve Gerçek QR Kodu
         var wpLink = atob('aHR0cHM6Ly93YS5tZS9tZXNzYWdlL1BBQUdDRFJCTFRKRlAx');
         var qrResim = atob('aHR0cHM6Ly9zdGF0aWMuc2VwZXR0YWtpcC5jb20vV0FBc3NldC9Ob25lLzk5NDQzYTZkLTg0MjgtNDJhNS1iZjc5LTJjODU4YmFhNTE3Mi5wbmc=');
 
