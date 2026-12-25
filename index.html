@@ -919,9 +919,9 @@ document.addEventListener("DOMContentLoaded", function() {
 </script>
 <script>
 window.addEventListener('load', function() {
-    // 1. Marka Başlığını Büyüt ve Bilgisayar/Telefon İçin Ayarla
+    // 1. Marka Başlığını Büyüt (Bilgisayar ve Telefon Uyumlu)
     function logoyuAyarla() {
-        var marka = document.querySelector('.navbar-brand');
+        var marka = document.querySelector('.navbar-brand, nav a');
         if (!marka) return;
 
         if (window.innerWidth <= 991) {
@@ -937,9 +937,9 @@ window.addEventListener('load', function() {
     logoyuAyarla();
     window.addEventListener('resize', logoyuAyarla);
 
-    // 2. Saat, Esenler Hava Durumu ve Kur Kutusunu Menü Arasına Geri Getir ve Çalıştır
-    var navCollapse = document.getElementById('navbarCollapse');
-    if (navCollapse && !document.getElementById('ust-bilgi-kutusu')) {
+    // 2. Saat, Esenler Hava Durumu ve Kur Kutusunu Menü Linklerinin Hemen Soluna Yerleştir
+    var menuGrubu = document.querySelector('.navbar-nav, nav ul');
+    if (menuGrubu && !document.getElementById('ust-bilgi-kutusu')) {
         var bilgiKutusu = document.createElement('div');
         bilgiKutusu.id = 'ust-bilgi-kutusu';
         bilgiKutusu.style.cssText = 'display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px; padding:7px 14px; border-radius:8px; margin:6px auto; background:#1e293b; border:2px solid #FEA116; font-size:13px; color:#fff; box-shadow: 0 4px 10px rgba(0,0,0,0.3);';
@@ -955,9 +955,10 @@ window.addEventListener('load', function() {
             '<span><strong style="color:#ffd700;">ALTIN:</strong> <span id="emir-altin">--</span></span>' +
             '<span style="color:#64748b;">|</span>' +
             '<span><strong style="color:#4ade80;">BIST100:</strong> <span id="emir-bist">11.250</span></span>';
-        navCollapse.insertBefore(bilgiKutusu, navCollapse.firstChild);
+        menuGrubu.parentNode.insertBefore(bilgiKutusu, menuGrubu);
     }
 
+    // 3. Canlı Veri Güncelleyiciler
     function saatGuncelle() {
         var el = document.getElementById('emir-saat');
         if (el) el.textContent = new Date().toLocaleTimeString('tr-TR');
@@ -996,7 +997,7 @@ window.addEventListener('load', function() {
             }
         });
 
-    // 3. Sepet Takip WhatsApp Menü Linki ve Gerçek QR Kodu
+    // 4. Sepet Takip WhatsApp Menü Linki ve Gerçek QR Kodu
     var ozelMenuLinki = atob('aHR0cHM6Ly93YS5tZS9tZXNzYWdlL1BBQUdDRFJCTFRKRlAx');
     document.querySelectorAll('a[href*="wa.me"], a[href*="sepettakip"]').forEach(function(btn) {
         btn.href = ozelMenuLinki;
@@ -1018,4 +1019,5 @@ window.addEventListener('load', function() {
     });
 });
 </script>
+
 
