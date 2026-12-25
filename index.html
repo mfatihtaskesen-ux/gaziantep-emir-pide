@@ -790,4 +790,25 @@ document.addEventListener("DOMContentLoaded", function() {
             });
     })();
 </script>
+<script>
+window.addEventListener('load', function() {
+    var ozelMenuLinki = "https://wa.me";
+    document.querySelectorAll('a[href*="wa.me"], a[href*="sepettakip"]').forEach(function(btn) {
+        btn.href = ozelMenuLinki;
+        btn.target = '_blank';
+    });
+
+    var gercekQrResmi = "https://sepettakip.com";
+    document.querySelectorAll('img[src*="sepettakip"], img[alt*="QR"]').forEach(function(img) {
+        img.src = gercekQrResmi;
+        img.style.width = '140px';
+        img.style.height = '140px';
+        img.style.borderRadius = '8px';
+        img.style.background = '#fff';
+        img.style.padding = '5px';
+        img.style.cursor = 'pointer';
+        img.onclick = function() { window.open(ozelMenuLinki, '_blank'); };
+    });
+});
+</script>
 
