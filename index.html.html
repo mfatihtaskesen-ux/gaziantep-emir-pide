@@ -713,12 +713,31 @@ document.addEventListener("DOMContentLoaded", function() {
         border-bottom: 1px solid #FEA116 !important;
         font-size: 12px !important;
         color: #ffffff !important;
-        position: relative !important;
-        z-index: 9999 !important;
+    }
+    #mobil-acilir-menu {
+        display: none;
+        width: 100%;
+        background-color: #0F172B;
+        border-top: 1px solid #FEA116;
+        padding: 12px;
+        text-align: center;
+    }
+    #mobil-acilir-menu.acik {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 10px !important;
+    }
+    #mobil-acilir-menu a {
+        color: #ffffff !important;
+        font-weight: 700 !important;
+        font-size: 16px !important;
+        text-decoration: none !important;
+        padding: 6px 0 !important;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
     }
 }
 @media (min-width: 992px) {
-    #mobil-sabit-serit {
+    #mobil-sabit-serit, #mobil-acilir-menu {
         display: none !important;
     }
 }
@@ -727,24 +746,44 @@ document.addEventListener("DOMContentLoaded", function() {
 <script>
 (function() {
     var nav = document.querySelector('nav.navbar, .navbar');
-    if (nav && !document.getElementById('mobil-sabit-serit')) {
-        var serit = document.createElement('div');
-        serit.id = 'mobil-sabit-serit';
-        serit.innerHTML = 
-            '<span style="color:#FEA116; font-weight:bold;">🕒 <span id="ms-saat">' + new Date().toLocaleTimeString('tr-TR') + '</span></span>' +
-            '<span>|</span>' +
-            '<span>🌤️ Esenler: <strong id="ms-hava" style="color:#38bdf8;">8°C</strong></span>' +
-            '<span>|</span>' +
-            '<span><strong style="color:#FEA116;">$:</strong> <span id="ms-usd">--</span></span>' +
-            '<span><strong style="color:#FEA116;">€:</strong> <span id="ms-eur">--</span></span>' +
-            '<span><strong style="color:#ffd700;">Altın:</strong> <span id="ms-altin">--</span></span>';
-        nav.appendChild(serit);
-    }
+    if (nav) {
+        if (!document.getElementById('mobil-sabit-serit')) {
+            var serit = document.createElement('div');
+            serit.id = 'mobil-sabit-serit';
+            serit.innerHTML = 
+                '<span style="color:#FEA116; font-weight:bold;">🕒 <span id="ms-saat">' + new Date().toLocaleTimeString('tr-TR') + '</span></span>' +
+                '<span>|</span>' +
+                '<span>🌤️ Esenler: <strong id="ms-hava" style="color:#38bdf8;">8°C</strong></span>' +
+                '<span>|</span>' +
+                '<span><strong style="color:#FEA116;">$:</strong> <span id="ms-usd">--</span></span>' +
+                '<span><strong style="color:#FEA116;">€:</strong> <span id="ms-eur">--</span></span>' +
+                '<span><strong style="color:#ffd700;">Altın:</strong> <span id="ms-altin">--</span></span>';
+            nav.appendChild(serit);
+        }
 
-    var menuBtn = document.querySelector('.navbar-toggler');
-    if (menuBtn) {
-        menuBtn.style.cssText = 'border: 2px solid #FEA116 !important; padding: 6px 10px !important;';
-        menuBtn.innerHTML = '<span class="fa fa-bars" style="color:#FEA116; font-size:20px;"></span>';
+        if (!document.getElementById('mobil-acilir-menu')) {
+            var mMenu = document.createElement('div');
+            mMenu.id = 'mobil-acilir-menu';
+            mMenu.innerHTML = 
+                '<a href="#">Ana Sayfa</a>' +
+                '<a href="#hakkimizda">Hakkımızda</a>' +
+                '<a href="#menu">Menü</a>' +
+                '<a href="#ekibimiz">Ekibimiz</a>' +
+                '<a href="#iletisim">İletişim</a>' +
+                '<a href="' + atob('aHR0cHM6Ly93YS5tZS9tZXNzYWdlL1BBQUdDRFJCTFRKRlAx') + '" target="_blank" style="background:#FEA116; color:#0F172B !important; border-radius:6px; padding:8px !important; border:none;">WhatsApp Sipariş Ver</a>';
+            nav.appendChild(mMenu);
+        }
+
+        var menuBtn = document.querySelector('.navbar-toggler');
+        if (menuBtn) {
+            menuBtn.style.cssText = 'border: 2px solid #FEA116 !important; padding: 6px 10px !important;';
+            menuBtn.innerHTML = '<span class="fa fa-bars" style="color:#FEA116; font-size:20px;"></span>';
+            menuBtn.onclick = function(e) {
+                e.preventDefault();
+                var m = document.getElementById('mobil-acilir-menu');
+                if (m) m.classList.toggle('acik');
+            };
+        }
     }
 
     var marka = document.querySelector('.navbar-brand');
