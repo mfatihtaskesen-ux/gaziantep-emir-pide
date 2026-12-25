@@ -10,51 +10,50 @@
     <link href="css/bootstrap.min.css" rel="stylesheet">
     <link href="css/style.css" rel="stylesheet">
 <style>
-    /* Tüm Sayfayı Telefon Genişliğine Kilitle */
     html, body {
-        width: 100% !important;
         max-width: 100vw !important;
         overflow-x: hidden !important;
-        margin: 0 !important;
-        padding: 0 !important;
-    }
-
-    * {
-        box-sizing: border-box !important;
-        max-width: 100%;
     }
 
     @media (max-width: 991px) {
-        /* Üstteki Saat, Hava Durumu ve Borsa Kutusunu Telefonda Alt Alta Düzgün Diz */
-        #navbarCollapse > div:first-child {
+        /* 1. Üstteki Saat, Hava Durumu ve Kur Kutusunu Telefonda Alt Satıra İndirerek Tam Sığdır */
+        nav div[style*="1e293b"],
+        .navbar div[style*="1e293b"] {
             display: flex !important;
             flex-wrap: wrap !important;
             white-space: normal !important;
             justify-content: center !important;
             width: 100% !important;
             margin: 10px 0 !important;
-            padding: 8px !important;
+            padding: 8px 10px !important;
             font-size: 12px !important;
             gap: 6px !important;
+            line-height: 1.5 !important;
         }
 
-        /* Büyük Başlıkları Telefon Ekranına Küçült */
+        /* 2. %20 Nakit İade Kutusunda Rozeti Üste, Yazıyı Altına Al (Dikey Sıkışmayı Bitirir) */
+        div[style*="d90429"] .d-flex {
+            flex-direction: column !important;
+            text-align: center !important;
+            gap: 10px !important;
+        }
+
+        div[style*="d90429"] p {
+            font-size: 15px !important;
+            line-height: 1.4 !important;
+            width: 100% !important;
+        }
+
+        /* 3. Büyük Başlıkları ve Görselleri Telefon Ekranına Orantıla */
         h1, h2 {
             font-size: 24px !important;
             line-height: 1.3 !important;
             word-break: break-word !important;
         }
 
-        /* Resimleri ve Kutuları Ekrana Sığdır */
-        img {
-            max-width: 100% !important;
-            height: auto !important;
-        }
-
-        .container, .container-fluid, .container-xxl {
-            padding-left: 12px !important;
-            padding-right: 12px !important;
-            overflow-x: hidden !important;
+        img[src*="lezzet-sofrasi"] {
+            height: 250px !important;
+            object-fit: cover !important;
         }
     }
 </style>
